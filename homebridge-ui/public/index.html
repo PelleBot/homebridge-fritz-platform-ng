@@ -330,6 +330,13 @@
 
       <div id="saveResult" style="margin-top: 1rem;"></div>
 
+      <!-- v1.4.5: optional GitHub star link (plain link, opens a new tab) -->
+      <div class="text-center text-muted" style="margin-top: 1rem; font-size: 0.9rem;">
+        <span data-i18n="starText">Do you like the plugin? A star on GitHub helps other users find it.</span>
+        <a href="https://github.com/PelleBot/homebridge-fritz-platform-ng" target="_blank" rel="noopener noreferrer"
+           class="btn btn-sm btn-outline-secondary" style="margin-left: 0.5rem;" data-i18n="starButton">⭐ Star on GitHub</a>
+      </div>
+
       <div class="wizard-nav">
         <button id="backTo4" class="btn btn-outline-secondary" data-i18n="back4">← Back to step 4</button>
       </div>
@@ -449,6 +456,8 @@
       ],
       jsonPreview: ['Generierte Plugin-Config anzeigen (JSON-Vorschau)', 'Show generated plugin config (JSON preview)'],
       footer: ['Ein Projekt der', 'A project by'],
+      starText: ['Gefällt dir das Plugin? Ein Stern auf GitHub hilft anderen, es zu finden.', 'Do you like the plugin? A star on GitHub helps other users find it.'],
+      starButton: ['⭐ Stern auf GitHub', '⭐ Star on GitHub'],
       // dynamic texts
       needHostUserPw: ['Bitte Host, User und Passwort eintragen.', 'Please enter host, user and password.'],
       connOk: ['✓ Verbindung erfolgreich', '✓ Connection successful'],
