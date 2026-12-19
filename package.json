@@ -13,6 +13,7 @@
     "branding/",
     "config.schema.json",
     "README.md",
+    "README.de.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     "DEBUG.md",
