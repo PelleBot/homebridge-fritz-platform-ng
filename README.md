@@ -4,6 +4,8 @@
   <img src="branding/Icon.png" alt="Plugin Logo" width="160">
 </p>
 
+<p align="center"><sub>Ein Projekt der <a href="https://www.we-success.de">WE SUCCESS Consulting GmbH</a></sub></p>
+
 > Homebridge 2.0 plugin für AVM FRITZ!DECT Geräte und FRITZ!Box Router-Switches. Fokus: produktiver Betrieb auf Homebridge 2.0 mit Node 22 / 24 / 26.
 
 [![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=flat-square)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
