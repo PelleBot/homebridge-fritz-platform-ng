@@ -15,5 +15,8 @@ const require = createRequire(import.meta.url);
 
 export default function (homebridge) {
   const FritzPlatform = require('./src/platform.js')(homebridge);
-  homebridge.registerPlatform('homebridge-fritz-platform', 'FritzPlatform', FritzPlatform, true);
+  // Plugin identifier = real package name (since v1.4.3). The platform name stays 'FritzPlatform', so Homebridge
+  // finds the cached accessories of the original plugin and updates their stored plugin name itself.
+  const { name: PLUGIN_NAME } = require('./package.json');
+  homebridge.registerPlatform(PLUGIN_NAME, 'FritzPlatform', FritzPlatform, true);
 }

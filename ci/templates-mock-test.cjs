@@ -12,7 +12,7 @@
 //      display name override, missing entry → warning, switch resets after ~1 s.
 //   6. Mode switch: applies on/off template, persists the state across a restart,
 //      reverts and reports SERVICE_COMMUNICATION_FAILURE when applytemplate fails.
-//   7. Refresh: template removed in the FRITZ!Box → switch removed; FRITZ!Box
+//   7. Refresh: template removed in the FRITZ!Box → switch removed; empty list or FRITZ!Box
 //      unreachable → switches stay.
 //   8. Cached template switches are removed when the feature is switched off.
 //   9. No session ID in the log (debug on).
@@ -548,6 +548,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     assert.strictEqual(templateAccs(p).length, 2, 'unreachable FRITZ!Box: switches stay');
 
     box.reachable = true;
+    const fullList = box.list;
+    box.list = xmlList([]);
+    assert.strictEqual(await p.templateManager.sync(), false, 'empty list counts as a failed read');
+    assert.strictEqual(templateAccs(p).length, 2, 'empty template list: switches stay');
+    assert.strictEqual(api.unregistered.length, 0, 'empty template list: nothing unregistered');
+    box.list = fullList;
+
     box.list = WITHOUT_ZUHAUSE;
     assert.strictEqual(await p.templateManager.sync(), true);
     assert.deepStrictEqual(
@@ -556,7 +563,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     );
     assert.strictEqual(api.unregistered.length, 1, 'orphan unregistered');
     p.templateManager.stop();
-    console.log('✓ refresh: orphan removed after successful read, kept while unreachable');
+    console.log('✓ refresh: orphan removed after successful read, kept while unreachable or list empty');
   }
 
   // 8. feature switched off with cached switches ------------------------------

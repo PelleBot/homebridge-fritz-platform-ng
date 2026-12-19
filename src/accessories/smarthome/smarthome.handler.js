@@ -237,7 +237,7 @@ class Handler {
           ? accessory.getService(this.api.hap.Service.Outlet)
           : accessory.getService(this.api.hap.Service.Switch);
 
-        let state = accessory.getService(service).getCharacteristic(this.api.hap.Characteristic.On).value;
+        let state = service.getCharacteristic(this.api.hap.Characteristic.On).value;
 
         let bulbState = accessory
           .getService(this.api.hap.Service.Lightbulb)
