@@ -343,6 +343,10 @@ Dieses Plugin baut auf der Code-Basis des [`homebridge-fritz-platform`](https://
 
 Lizenz: MIT — siehe [`LICENSE`](./LICENSE), Copyright-Halter sind dort beide aufgeführt.
 
+## Herausgeber
+
+Ein Projekt der [WE SUCCESS Consulting GmbH](https://www.we-success.de), Stuttgart.
+
 ## Disclaimer
 
 Alle Produkt- und Firmennamen (FRITZ!Box®, AVM®, HomeKit™, etc.) sind Marken ihrer jeweiligen Eigentümer. Die Verwendung impliziert keine Affiliation oder Empfehlung. Dieses Plugin ist **kein offizielles AVM- oder Apple-Produkt**.
