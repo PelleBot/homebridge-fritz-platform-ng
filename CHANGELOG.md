@@ -2,7 +2,7 @@
 
 > **Hinweis zum Format:** Releases ab `v1.0.0` werden unter dem npm-Paket `@pellebot/homebridge-fritz-platform-hb2` veröffentlicht. Die `6.1.0-hb2patch.x` Pre-Releases sind Vorstufen unter dem alten Paketnamen `@pellebot/homebridge-fritz-platform` (deprecated). Bis v1.4.2 registrierte sich das Plugin mit der Kennung `homebridge-fritz-platform`; seit v1.4.3 mit dem echten Paketnamen. Der Plattformname `FritzPlatform` bleibt durchgängig gleich, darüber findet Homebridge die gespeicherten Accessories — kein Re-Pairing nötig.
 
-# v1.4.3 — unveröffentlicht (Hinweise aus der Homebridge-Verifizierung)
+# v1.4.3 — 2026-12-19 (Hinweise aus der Homebridge-Verifizierung)
 
 **Das Plugin ist seit 19.12.2026 von Homebridge verifiziert** (homebridge/plugins#1369) und ersetzt dort das nicht mehr gepflegte `homebridge-fritz-platform`. Diese Version setzt die Hinweise des Prüfers um.
 
