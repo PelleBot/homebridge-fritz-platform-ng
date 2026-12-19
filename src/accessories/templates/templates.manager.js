@@ -234,6 +234,15 @@ class TemplateManager {
     }
     if (this.stopped) return true;
 
+    // An empty list is treated like a failed read: a FRITZ!Box that is starting up or busy can answer with an
+    // empty <templatelist/>, and removing every template switch because of that would break rooms and automations.
+    if (!Array.isArray(list) || list.length === 0) {
+      logger.warn(
+        'Templates: the FRITZ!Box returned an empty template list. Keeping the existing switches, retrying later.'
+      );
+      return false;
+    }
+
     this.templates = list;
     logger.debug(`Templates: ${list.length} templates/scenarios read`);
 

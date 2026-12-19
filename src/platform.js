@@ -58,7 +58,7 @@ const { TemplateManager } = require('./accessories/templates/templates');
 const CustomTypes = require('./types/custom.types');
 const EveTypes = require('./types/eve.types');
 
-const PLUGIN_NAME = 'homebridge-fritz-platform';
+const { name: PLUGIN_NAME } = require('../package.json'); // '@pellebot/homebridge-fritz-platform-hb2' since v1.4.3
 const PLATFORM_NAME = 'FritzPlatform';
 
 var Accessory, HistoryService;

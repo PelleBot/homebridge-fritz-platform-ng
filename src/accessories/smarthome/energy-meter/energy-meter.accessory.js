@@ -53,7 +53,7 @@ class Accessory {
 
     // Lock the On characteristic to true — meter is not switchable
     service.getCharacteristic(this.api.hap.Characteristic.On).updateValue(true);
-    service.getCharacteristic(this.api.hap.Characteristic.On).onSet((state) => {
+    service.getCharacteristic(this.api.hap.Characteristic.On).onSet(() => {
       logger.info(
         'Toggling not allowed for energy-meter (read-only sensor)',
         `${this.accessory.displayName} (${this.accessory.context.config.subtype})`

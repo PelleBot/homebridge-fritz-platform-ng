@@ -6,6 +6,7 @@
 
 > Homebridge 2.0 plugin für AVM FRITZ!DECT Geräte und FRITZ!Box Router-Switches. Fokus: produktiver Betrieb auf Homebridge 2.0 mit Node 22 / 24 / 26.
 
+[![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=flat-square)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
 [![npm version](https://img.shields.io/npm/v/@pellebot/homebridge-fritz-platform-hb2.svg?style=flat-square)](https://www.npmjs.com/package/@pellebot/homebridge-fritz-platform-hb2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Homebridge](https://img.shields.io/badge/homebridge-2.0%20%7C%201.8%2B-purple?style=flat-square)](https://github.com/homebridge/homebridge)
@@ -292,6 +293,8 @@ Die Funktion ist **Opt-in**: Ohne `templates`-Block oder mit `"enabled": false` 
 ## Migration vom Original-Plugin
 
 Wenn du bisher das unmaintained Original `homebridge-fritz-platform@6.0.19` eingesetzt hast:
+
+> **Wichtig: Original-Plugin und dieses Plugin dürfen nie gleichzeitig installiert sein.** Sind beide installiert, startet Homebridge keines von beiden, und auf der Hauptbridge werden die gespeicherten Accessories entfernt (Räume, Namen und Automationen in HomeKit gehen verloren). Deshalb die Schritte 3 und 4 direkt nacheinander ausführen und **Homebridge dazwischen nicht neu starten**.
 
 1. **Backup** dein `~/.homebridge/` Verzeichnis: `cp -R ~/.homebridge ~/.homebridge.backup`
 2. **Update Homebridge auf 2.x**: `sudo npm install -g homebridge@latest`

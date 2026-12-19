@@ -1,8 +1,24 @@
 # Changelog
 
-> **Hinweis zum Format:** Releases ab `v1.0.0` werden unter dem npm-Paket `@pellebot/homebridge-fritz-platform-hb2` veröffentlicht. Die `6.1.0-hb2patch.x` Pre-Releases sind Vorstufen unter dem alten Paketnamen `@pellebot/homebridge-fritz-platform` (deprecated). Die `registerPlatform`-Kennung bleibt durchgängig `homebridge-fritz-platform`, sodass cached Accessories über den Rename hinweg matchen — kein Re-Pairing nötig.
+> **Hinweis zum Format:** Releases ab `v1.0.0` werden unter dem npm-Paket `@pellebot/homebridge-fritz-platform-hb2` veröffentlicht. Die `6.1.0-hb2patch.x` Pre-Releases sind Vorstufen unter dem alten Paketnamen `@pellebot/homebridge-fritz-platform` (deprecated). Bis v1.4.2 registrierte sich das Plugin mit der Kennung `homebridge-fritz-platform`; seit v1.4.3 mit dem echten Paketnamen. Der Plattformname `FritzPlatform` bleibt durchgängig gleich, darüber findet Homebridge die gespeicherten Accessories — kein Re-Pairing nötig.
 
-# v1.4.2 — unveröffentlicht (Konfigurationsschema nach JSON-Schema-Standard)
+# v1.4.3 — unveröffentlicht (Hinweise aus der Homebridge-Verifizierung)
+
+**Das Plugin ist seit 19.12.2026 von Homebridge verifiziert** (homebridge/plugins#1369) und ersetzt dort das nicht mehr gepflegte `homebridge-fritz-platform`. Diese Version setzt die Hinweise des Prüfers um.
+
+## Fehlerbehebungen
+
+- **Smart Home, Schalter mit Lampengruppe** (`smarthome-switch-lightbulb`): Beim Aktualisieren wurde der Dienst ein zweites Mal über `getService` gesucht, obwohl er schon vorlag. Das schlug fehl, und alle Smart-Home-Geräte, die danach an der Reihe waren, wurden nicht mehr aktualisiert. Behoben.
+- **Vorlagen:** Liefert die FRITZ!Box eine leere Vorlagenliste (etwa beim Hochfahren), entfernt das Plugin die Vorlagen-Schalter nicht mehr, sondern behandelt das wie einen fehlgeschlagenen Abruf: Warnung im Log, die Schalter bleiben, neuer Versuch nach 1, 2, 4 … Minuten.
+
+## Änderungen
+
+- **Plugin-Kennung:** Das Plugin registriert sich jetzt mit seinem echten Paketnamen `@pellebot/homebridge-fritz-platform-hb2` statt mit `homebridge-fritz-platform`. Die Log-Meldung „incorrect plugin identifier“ entfällt. Der Plattformname `FritzPlatform` bleibt gleich; Homebridge findet darüber die gespeicherten Accessories und trägt den neuen Pluginnamen selbst nach. Räume, Namen und Automationen bleiben erhalten.
+- Lint-Fehler (ungenutzter Parameter im Energiemesser) behoben.
+- Abhängigkeit `fakegato-history` entfernt; sie wurde seit der Umstellung auf Homebridge 2 nicht mehr genutzt.
+- README: Abzeichen „Verified by Homebridge“ und eine Warnung in der Umstiegsanleitung, dass Original-Plugin und dieses Plugin nie gleichzeitig installiert sein dürfen.
+
+# v1.4.2 — 2026-11-17 (Konfigurationsschema nach JSON-Schema-Standard)
 
 **Das Konfigurationsschema erfüllt die Prüfung für die Homebridge-Verifizierung** (homebridge/plugins#1369).
 
