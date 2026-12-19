@@ -25,6 +25,15 @@ const Fritzbox = require('../src/lib/fritzbox/fritzbox');
 const { AhaTemplateClient } = require('../src/accessories/templates/templates.client');
 const { templatesForWizard, templateErrorText } = require('./templates-wizard');
 
+// v1.4.4: the wizard sends the Homebridge UI language as payload.lang.
+// German for 'de*', English for everything else.
+function isGerman(payload) {
+  return String((payload && payload.lang) || '').toLowerCase().startsWith('de');
+}
+function tx(payload, de, en) {
+  return isGerman(payload) ? de : en;
+}
+
 // @seydx/fritzbox (got) sets no request timeout. If the FritzBox accepts a
 // connection but never answers (typically the TR-064 HTTPS port when ssl is on),
 // the wizard would wait forever (issue #1). All FritzBox calls from the wizard
@@ -97,7 +106,7 @@ class UiServer extends HomebridgePluginUiServer {
 
   async handleTestConnection(payload = {}) {
     if (!payload.host || !payload.username || !payload.password) {
-      return { ok: false, error: 'Host, Username und Password sind Pflichtfelder.' };
+      return { ok: false, error: tx(payload, 'Host, Username und Password sind Pflichtfelder.', 'Host, username and password are required.') };
     }
 
     const fb = this.makeFritzbox(payload);
@@ -108,7 +117,11 @@ class UiServer extends HomebridgePluginUiServer {
 
       return {
         ok: true,
-        message: `Verbindung erfolgreich. ${devices.length} Smart-Home-Gerät(e) auf der FritzBox gefunden.`,
+        message: tx(
+          payload,
+          `Verbindung erfolgreich. ${devices.length} Smart-Home-Gerät(e) auf der FritzBox gefunden.`,
+          `Connection successful. Found ${devices.length} smart home device(s) on the FRITZ!Box.`
+        ),
         deviceCount: devices.length,
         productNames: [...new Set(devices.map((d) => d.productname).filter(Boolean))],
       };
@@ -116,7 +129,7 @@ class UiServer extends HomebridgePluginUiServer {
       if (err && err.code === 'WIZARD_TIMEOUT') {
         return this.formatTimeoutError(err, payload);
       }
-      return this.formatConnectionError(err);
+      return this.formatConnectionError(err, payload);
     }
   }
 
@@ -131,29 +144,51 @@ class UiServer extends HomebridgePluginUiServer {
 
     const targets = [{ port, label: 'TR-064' }];
     if (ssl) targets.push({ port: TR064_SSL_PORT, label: 'TR-064 HTTPS' });
-    targets.push({ port: AHA_HTTP_PORT, label: 'Smart-Home-Schnittstelle (HTTP)' });
+    targets.push({ port: AHA_HTTP_PORT, label: tx(payload, 'Smart-Home-Schnittstelle (HTTP)', 'smart home interface (HTTP)') });
 
     const results = await Promise.all(targets.map(async (t) => ({ ...t, state: await probePort(host, t.port) })));
-    const summary = results.map((r) => `${r.label} Port ${r.port}: ${r.state === 'open' ? 'erreichbar' : r.state}`).join(', ');
+    const summary = results
+      .map((r) => `${r.label} Port ${r.port}: ${r.state === 'open' ? tx(payload, 'erreichbar', 'reachable') : r.state}`)
+      .join(', ');
 
     const blocked = results.find((r) => r.state !== 'open');
     let hint;
     if (blocked && blocked.port === port) {
-      hint =
+      hint = tx(
+        payload,
         ' Tipp: Die FritzBox ist unter dieser Adresse auf dem TR-064-Port nicht erreichbar. Host-Adresse prüfen und in der ' +
-        'FritzBox unter Heimnetz → Netzwerk → Netzwerkeinstellungen „Zugriff für Anwendungen zulassen“ aktivieren.';
+          'FritzBox unter Heimnetz → Netzwerk → Netzwerkeinstellungen „Zugriff für Anwendungen zulassen“ aktivieren.',
+        ' Tip: The FRITZ!Box cannot be reached on the TR-064 port at this address. Check the host address and enable ' +
+          '"Allow access for applications" in the FRITZ!Box under Home Network → Network → Network Settings.'
+      );
     } else if (blocked && blocked.port === TR064_SSL_PORT) {
-      hint =
+      hint = tx(
+        payload,
         ' Tipp: Der HTTPS-Port für TR-064 antwortet nicht. Option „SSL“ ausschalten und erneut testen ' +
-        '(im Heimnetz unkritisch) oder prüfen, ob eine Firewall Port 49443 sperrt.';
+          '(im Heimnetz unkritisch) oder prüfen, ob eine Firewall Port 49443 sperrt.',
+        ' Tip: The HTTPS port for TR-064 does not answer. Turn off the "SSL" option and test again ' +
+          '(uncritical in a home network) or check whether a firewall blocks port 49443.'
+      );
     } else if (blocked && blocked.port === AHA_HTTP_PORT) {
-      hint = ' Tipp: Die Smart-Home-Schnittstelle der FritzBox (Port 80) antwortet nicht. Firewall zwischen Homebridge und FritzBox prüfen.';
+      hint = tx(
+        payload,
+        ' Tipp: Die Smart-Home-Schnittstelle der FritzBox (Port 80) antwortet nicht. Firewall zwischen Homebridge und FritzBox prüfen.',
+        ' Tip: The smart home interface of the FRITZ!Box (port 80) does not answer. Check for a firewall between Homebridge and the FRITZ!Box.'
+      );
     } else if (ssl) {
-      hint =
+      hint = tx(
+        payload,
         ' Tipp: Alle Ports sind erreichbar, die FritzBox antwortet aber nicht. Option „SSL“ ausschalten und erneut testen; ' +
-        'hilft das nicht, Benutzer und Berechtigung „Smart Home“ in der FritzBox prüfen.';
+          'hilft das nicht, Benutzer und Berechtigung „Smart Home“ in der FritzBox prüfen.',
+        ' Tip: All ports are reachable, but the FRITZ!Box does not answer. Turn off the "SSL" option and test again; ' +
+          'if that does not help, check the user and the "Smart Home" permission in the FRITZ!Box.'
+      );
     } else {
-      hint = ' Tipp: Alle Ports sind erreichbar, die FritzBox antwortet aber nicht. Benutzer und Berechtigung „Smart Home“ prüfen.';
+      hint = tx(
+        payload,
+        ' Tipp: Alle Ports sind erreichbar, die FritzBox antwortet aber nicht. Benutzer und Berechtigung „Smart Home“ prüfen.',
+        ' Tip: All ports are reachable, but the FRITZ!Box does not answer. Check the user and the "Smart Home" permission.'
+      );
     }
 
     return {
@@ -164,17 +199,33 @@ class UiServer extends HomebridgePluginUiServer {
     };
   }
 
-  formatConnectionError(err) {
+  formatConnectionError(err, payload) {
     const code = err && err.code;
     let hint = '';
     if (code === 'ECONNREFUSED') {
-      hint = ' Tipp: TR-064-Zugriff in der FritzBox-UI unter Heimnetz → Netzwerk → Netzwerkeinstellungen aktivieren.';
+      hint = tx(
+        payload,
+        ' Tipp: TR-064-Zugriff in der FritzBox-UI unter Heimnetz → Netzwerk → Netzwerkeinstellungen aktivieren.',
+        ' Tip: Enable TR-064 access in the FRITZ!Box UI under Home Network → Network → Network Settings.'
+      );
     } else if (code === 'ENETUNREACH' || code === 'EHOSTUNREACH') {
-      hint = ' Tipp: Host-Adresse stimmt nicht — ist die FritzBox unter dieser IP erreichbar (Ping testen)?';
+      hint = tx(
+        payload,
+        ' Tipp: Host-Adresse stimmt nicht — ist die FritzBox unter dieser IP erreichbar (Ping testen)?',
+        ' Tip: The host address seems wrong — can the FRITZ!Box be reached at this IP (try a ping)?'
+      );
     } else if (code === 'ETIMEDOUT') {
-      hint = ' Tipp: Network-Firewall blockiert Port? Standardports sind 49000 (HTTP) und 49443 (HTTPS).';
+      hint = tx(
+        payload,
+        ' Tipp: Network-Firewall blockiert Port? Standardports sind 49000 (HTTP) und 49443 (HTTPS).',
+        ' Tip: Is a firewall blocking the port? The default ports are 49000 (HTTP) and 49443 (HTTPS).'
+      );
     } else if (err && err.message && /401|unauthor/i.test(err.message)) {
-      hint = ' Tipp: User oder Passwort stimmen nicht. FritzBox-User braucht "Smart Home"-Berechtigung.';
+      hint = tx(
+        payload,
+        ' Tipp: User oder Passwort stimmen nicht. FritzBox-User braucht "Smart Home"-Berechtigung.',
+        ' Tip: Wrong user or password. The FRITZ!Box user needs the "Smart Home" permission.'
+      );
     }
     return {
       ok: false,
@@ -241,52 +292,70 @@ class UiServer extends HomebridgePluginUiServer {
     // -1 suffix even though they are not OBIS readers.
     let accType = 'unknown';
     let reasonDe = 'Gerätetyp nicht eindeutig erkannt';
+    let reasonEn = 'Device type not clearly detected';
 
     if (flags.hasThermostat) {
       accType = 'thermostat';
       reasonDe = 'Heizkörper-Thermostat (HKR)';
+      reasonEn = 'Radiator thermostat';
     } else if (flags.hasLight) {
       accType = 'lightbulb';
       const extras = [];
-      if (flags.hasColorcontrol) extras.push('Farbe');
-      if (flags.hasLevelcontrol) extras.push('Helligkeit');
+      const extrasEn = [];
+      if (flags.hasColorcontrol) {
+        extras.push('Farbe');
+        extrasEn.push('colour');
+      }
+      if (flags.hasLevelcontrol) {
+        extras.push('Helligkeit');
+        extrasEn.push('brightness');
+      }
       reasonDe = 'DECT-Lampe' + (extras.length ? ' (' + extras.join(' + ') + ')' : '');
+      reasonEn = 'DECT light bulb' + (extrasEn.length ? ' (' + extrasEn.join(' + ') + ')' : '');
     } else if (flags.hasSwitch && flags.hasPowermeter) {
       accType = 'switch';
       reasonDe = 'Schaltbare Steckdose mit Energiemessung';
+      reasonEn = 'Smart plug with energy metering';
     } else if (flags.hasSwitch) {
       accType = 'switch';
       reasonDe = 'Schaltbare Steckdose';
+      reasonEn = 'Smart plug';
     } else if (flags.hasBlind) {
       accType = 'blind';
       reasonDe = 'Rolllade';
+      reasonEn = 'Roller shutter';
     } else if (flags.isObisSubain && flags.hasPowermeter) {
       // OBIS sub-AIN of a Smart Energy 250 reader: powermeter present, no
       // other interactive features. Recommend energy-temperature so Apple
       // Home shows the numeric values natively.
       accType = 'energy-temperature';
       reasonDe = `OBIS-Reader Sub-AIN (${flags.obisDirection === 'consumption' ? 'Bezug 1.x' : 'Einspeisung 2.x'}) — 4-Tiles-Setup in Schritt 3`;
+      reasonEn = `OBIS reader sub-AIN (${flags.obisDirection === 'consumption' ? 'import 1.x' : 'export 2.x'}) — four-tile setup in step 3`;
     } else if (flags.hasButton) {
       accType = 'button';
       reasonDe = 'DECT-Taster';
+      reasonEn = 'DECT push button';
     } else if (flags.hasAlert) {
       accType = 'contact';
       reasonDe = 'Alarm-/Fenster-Sensor';
+      reasonEn = 'Alarm/window sensor';
     } else if (flags.hasTemperature) {
       accType = 'temperature';
       reasonDe = 'Temperatur-Sensor';
+      reasonEn = 'Temperature sensor';
     } else if (flags.hasPowermeter) {
       // HAN-FUN gateway base AIN (no sub-AIN) — typically the Smart Energy 250 base.
       accType = 'skip';
       reasonDe = 'HAN-FUN-Gateway (z.B. Smart Energy 250 Basis) — wird in Schritt 3 verarbeitet';
+      reasonEn = 'HAN-FUN gateway (e.g. Smart Energy 250 base) — handled in step 3';
     }
 
-    return { accType, reasonDe, flags };
+    return { accType, reasonDe, reasonEn, flags };
   }
 
   async handleDiscoverDevices(payload = {}) {
     if (!payload.host || !payload.username || !payload.password) {
-      return { ok: false, error: 'Host, Username und Password sind Pflichtfelder.' };
+      return { ok: false, error: tx(payload, 'Host, Username und Password sind Pflichtfelder.', 'Host, username and password are required.') };
     }
 
     const fb = this.makeFritzbox(payload);
@@ -309,18 +378,18 @@ class UiServer extends HomebridgePluginUiServer {
 
       return {
         ok: true,
-        message: `${devices.length} Gerät(e) gefunden.`,
+        message: tx(payload, `${devices.length} Gerät(e) gefunden.`, `Found ${devices.length} device(s).`),
         devices,
       };
     } catch (err) {
-      return this.formatConnectionError(err);
+      return this.formatConnectionError(err, payload);
     }
   }
 
   // v1.4.1: read-only list of templates/scenarios for the wizard. Never applies anything.
   async handleDiscoverTemplates(payload = {}) {
     if (!payload.host || !payload.username || !payload.password) {
-      return { ok: false, error: 'Host, Username und Password sind Pflichtfelder.' };
+      return { ok: false, error: tx(payload, 'Host, Username und Password sind Pflichtfelder.', 'Host, username and password are required.') };
     }
 
     const client = new AhaTemplateClient({ fritzbox: this.makeFritzbox(payload) });
@@ -330,11 +399,11 @@ class UiServer extends HomebridgePluginUiServer {
       const templates = templatesForWizard(list);
       return {
         ok: true,
-        message: `${templates.length} Vorlage(n)/Szenario(s) gefunden.`,
+        message: tx(payload, `${templates.length} Vorlage(n)/Szenario(s) gefunden.`, `Found ${templates.length} template(s)/scenario(s).`),
         templates,
       };
     } catch (err) {
-      return { ok: false, error: templateErrorText(err) };
+      return { ok: false, error: templateErrorText(err, isGerman(payload) ? 'de' : 'en') };
     }
   }
 }

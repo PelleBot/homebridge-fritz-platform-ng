@@ -2,6 +2,19 @@
 
 > **Hinweis zum Format:** Releases ab `v1.0.0` werden unter dem npm-Paket `@pellebot/homebridge-fritz-platform-hb2` veröffentlicht. Die `6.1.0-hb2patch.x` Pre-Releases sind Vorstufen unter dem alten Paketnamen `@pellebot/homebridge-fritz-platform` (deprecated). Bis v1.4.2 registrierte sich das Plugin mit der Kennung `homebridge-fritz-platform`; seit v1.4.3 mit dem echten Paketnamen. Der Plattformname `FritzPlatform` bleibt durchgängig gleich, darüber findet Homebridge die gespeicherten Accessories — kein Re-Pairing nötig.
 
+# v1.4.4 — unveröffentlicht (englische Fassung)
+
+## Neu
+
+- **README auf Englisch:** `README.md` ist jetzt englisch (Hinweis aus der Homebridge-Verifizierung). Die deutsche Fassung steht unverändert in `README.de.md`, beide verlinken aufeinander.
+- **Einrichtungsassistent zweisprachig:** Der Assistent erscheint auf Deutsch, wenn die Homebridge-Oberfläche auf Deutsch eingestellt ist, sonst auf Englisch. Dazu gehören auch die Meldungen des Verbindungstests, die Gerätebeschreibungen und die Fehlermeldungen beim Lesen der Vorlagen. Die Vorgabenamen der Energie-Kacheln und des Modus-Schalters folgen ebenfalls der Sprache; bestehende Namen in der Konfiguration bleiben unverändert.
+- **Herausgeber:** Neues Plugin-Icon, Hinweis „Ein Projekt der WE SUCCESS Consulting GmbH“ im Assistenten und in der README.
+
+## Geprüft
+
+- Assistent mit nachgebauter Homebridge-Schnittstelle in beiden Sprachen durch alle fünf Schritte geklickt, ohne Skriptfehler; die deutschen Texte entsprechen der bisherigen Fassung.
+- Mocktests (Vorlagen, neu mit englischen Fehlermeldungen; Anwesenheit) und Lint grün.
+
 # v1.4.3 — 2026-12-19 (Hinweise aus der Homebridge-Verifizierung)
 
 **Das Plugin ist seit 19.12.2026 von Homebridge verifiziert** (homebridge/plugins#1369) und ersetzt dort das nicht mehr gepflegte `homebridge-fritz-platform`. Diese Version setzt die Hinweise des Prüfers um.

@@ -595,6 +595,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     assert.deepStrictEqual(templatesForWizard([]), []);
     assert.ok(/Smart Home/.test(templateErrorText({ code: 403 })));
     assert.ok(/rechtzeitig/.test(templateErrorText({ code: 'TEMPLATE_TIMEOUT' })));
+    // v1.4.4: English wizard texts
+    assert.ok(/"Smart Home" permission/.test(templateErrorText({ code: 403 }, 'en')));
+    assert.ok(/did not answer in time/.test(templateErrorText({ code: 'TEMPLATE_TIMEOUT' }, 'en-US')));
+    assert.ok(/Could not read the templates \(X1\)/.test(templateErrorText({ code: 'X1' }, 'en')));
 
     // the wizard server answers /discover-templates through the same client
     const box = makeBox();

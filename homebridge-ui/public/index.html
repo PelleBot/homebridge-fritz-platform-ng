@@ -115,24 +115,19 @@
     </div>
 
     <div class="wizard-step-indicator">
-      <div class="step active" data-step="1">FritzBox-Verbindung</div>
-      <div class="step" data-step="2">Geräte-Auswahl</div>
+      <div class="step active" data-step="1" data-i18n="stepName1">FRITZ!Box connection</div>
+      <div class="step" data-step="2" data-i18n="stepName2">Devices</div>
       <div class="step" data-step="3">Energy 250</div>
-      <div class="step" data-step="4">Router-Switches</div>
-      <div class="step" data-step="5">Speichern</div>
+      <div class="step" data-step="4" data-i18n="stepName4">Router switches</div>
+      <div class="step" data-step="5" data-i18n="stepName5">Save</div>
     </div>
 
     <!-- ============ STEP 1 — Connection Test ============ -->
     <div class="step-pane active" id="step-1">
-      <div class="alert alert-info">
-        <strong>Schritt 1 — FritzBox-Verbindung</strong><br>
-        Trage hier die Verbindungsdaten zu deiner FritzBox ein. Du brauchst einen
-        dedizierten FRITZ!Box-User mit der Berechtigung <em>"Smart Home"</em>
-        (FritzBox-UI → System → FRITZ!Box-Benutzer → Bearbeiten).
-      </div>
+      <div class="alert alert-info" data-i18n="intro1"></div>
 
       <div class="form-row">
-        <label for="host">FritzBox-IP-Adresse</label>
+        <label for="host" data-i18n="host">FRITZ!Box IP address</label>
         <input type="text" id="host" class="form-control" placeholder="192.168.178.1">
       </div>
 
@@ -144,29 +139,27 @@
         <div style="flex: 1; padding-top: 1.85rem;">
           <div class="form-check">
             <input type="checkbox" id="ssl" class="form-check-input" checked>
-            <label class="form-check-label" for="ssl">SSL aktiviert</label>
+            <label class="form-check-label" for="ssl" data-i18n="ssl">SSL enabled</label>
           </div>
           <div class="form-check">
             <input type="checkbox" id="tr064" class="form-check-input" checked>
-            <label class="form-check-label" for="tr064">TR-064 aktiviert</label>
+            <label class="form-check-label" for="tr064" data-i18n="tr064">TR-064 enabled</label>
           </div>
         </div>
       </div>
 
       <div class="form-row">
-        <label for="username">FritzBox-User</label>
+        <label for="username" data-i18n="username">FRITZ!Box user</label>
         <input type="text" id="username" class="form-control" placeholder="homebridge-user" autocomplete="off">
       </div>
 
       <div class="form-row">
-        <label for="password">Passwort</label>
+        <label for="password" data-i18n="password">Password</label>
         <input type="password" id="password" class="form-control" placeholder="••••••••" autocomplete="off">
       </div>
 
       <div style="margin-top: 1.5rem; text-align: center;">
-        <button id="testBtn" class="btn btn-primary btn-lg">
-          Verbindung testen
-        </button>
+        <button id="testBtn" class="btn btn-primary btn-lg" data-i18n="testBtn">Test connection</button>
       </div>
 
       <div id="testResult" style="margin-top: 1rem;"></div>
@@ -174,48 +167,33 @@
 
     <!-- ============ STEP 2 — Device Discovery ============ -->
     <div class="step-pane" id="step-2">
-      <div class="alert alert-info">
-        <strong>Schritt 2 — Geräte-Auswahl</strong><br>
-        Wir haben deine FritzBox abgefragt. Wähle aus, welche Geräte du in
-        HomeKit nutzen möchtest. Der vorgeschlagene Typ wurde automatisch
-        anhand der Geräte-Eigenschaften erkannt — du kannst ihn pro Gerät
-        überschreiben falls nötig.
-      </div>
+      <div class="alert alert-info" data-i18n="intro2"></div>
 
       <div id="deviceList" style="margin-top: 1rem;">
         <div class="text-center text-muted" style="padding: 2rem;">
-          Lade Geräte…
+          <span data-i18n="loadingDevices">Loading devices…</span>
         </div>
       </div>
 
       <div class="wizard-nav">
-        <button id="backTo1" class="btn btn-outline-secondary">← Zurück zu Schritt 1</button>
-        <button id="goTo3" class="btn btn-primary">Weiter zu Schritt 3 →</button>
+        <button id="backTo1" class="btn btn-outline-secondary" data-i18n="back1">← Back to step 1</button>
+        <button id="goTo3" class="btn btn-primary" data-i18n="next3">Continue to step 3 →</button>
       </div>
     </div>
 
     <!-- ============ STEP 3 — Energy 250 Special Path ============ -->
     <div class="step-pane" id="step-3">
-      <div class="alert alert-info">
-        <strong>Schritt 3 — Smart Energy 250 (OBIS-Reader)</strong><br>
-        Falls deine FritzBox einen Smart Energy 250 mit ISKRA/Iskra-Stromzähler
-        hat: hier kannst du die 4 HomeKit-Tiles für aktuelle Leistung (W) und
-        kumulierte Energie (kWh) je Richtung (Bezug + Einspeisung) anlegen.
-      </div>
+      <div class="alert alert-info" data-i18n="intro3"></div>
 
       <div id="energy250DisplaySelector" style="margin-top: 1rem; display: none;">
-        <label style="font-weight: 600;">Anzeige-Typ in Apple Home:</label>
+        <label style="font-weight: 600;" data-i18n="energyDisplay">Display type in Apple Home:</label>
         <div class="form-check" style="margin-top: 0.5rem;">
           <input type="radio" name="energyDisplay" id="energyDisplay-temp" class="form-check-input" value="energy-temperature" checked>
-          <label class="form-check-label" for="energyDisplay-temp">
-            <strong>Temperatur-Sensor (°C)</strong> — bekommt automatisch eigene Tiles im Raum-View. Einheit °C ist semantisch falsch aber prominenter dargestellt.
-          </label>
+          <label class="form-check-label" for="energyDisplay-temp" data-i18n="energyTemp"></label>
         </div>
         <div class="form-check" style="margin-top: 0.5rem;">
           <input type="radio" name="energyDisplay" id="energyDisplay-light" class="form-check-input" value="energy-light">
-          <label class="form-check-label" for="energyDisplay-light">
-            <strong>Licht-Sensor (lx)</strong> — Apple Home behandelt sie als passive Sensoren (oben im Status-Bereich). Per Long-Press kannst du sie als Favorit ins Home-Tab holen. Einheit lx ist abstrakter als °C, viele User finden's weniger irreführend.
-          </label>
+          <label class="form-check-label" for="energyDisplay-light" data-i18n="energyLight"></label>
         </div>
       </div>
 
@@ -224,119 +202,82 @@
       </div>
 
       <div class="wizard-nav">
-        <button id="backTo2" class="btn btn-outline-secondary">← Zurück zu Schritt 2</button>
-        <button id="goTo4" class="btn btn-primary">Weiter zu Schritt 4 →</button>
+        <button id="backTo2" class="btn btn-outline-secondary" data-i18n="back2">← Back to step 2</button>
+        <button id="goTo4" class="btn btn-primary" data-i18n="next4">Continue to step 4 →</button>
       </div>
     </div>
 
     <!-- ============ STEP 4 — Router Switches ============ -->
     <div class="step-pane" id="step-4">
-      <div class="alert alert-info">
-        <strong>Schritt 4 — FritzBox Router-Switches (optional)</strong><br>
-        Falls du Router-Funktionen wie <em>Gast-WLAN</em>, <em>WPS</em>, oder
-        <em>DECT-Basis</em> als HomeKit-Tile haben willst, kannst du diese
-        unten auswählen. Standard ist <em>nichts ausgewählt</em> — wir
-        empfehlen nur die zu aktivieren die du wirklich brauchst (weniger
-        Tiles in Apple Home = übersichtlicher).
-      </div>
+      <div class="alert alert-info" data-i18n="intro4"></div>
 
       <div style="margin-top: 1rem;">
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-wifi_guest" class="form-check-input router-switch" data-key="wifi_guest">
-          <label class="form-check-label" for="router-wifi_guest">
-            <strong>Gast-WLAN</strong> — schaltet das Gast-WLAN ein/aus. Empfohlen.
-          </label>
+          <label class="form-check-label" for="router-wifi_guest" data-i18n="rWifiGuest"></label>
         </div>
 
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-wps" class="form-check-input router-switch" data-key="wps">
-          <label class="form-check-label" for="router-wps">
-            <strong>WPS</strong> — startet den WPS-Pairing-Modus (2 Min Auto-Stop). Empfohlen.
-          </label>
+          <label class="form-check-label" for="router-wps" data-i18n="rWps"></label>
         </div>
 
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-wifi_2ghz" class="form-check-input router-switch" data-key="wifi_2ghz">
-          <label class="form-check-label" for="router-wifi_2ghz">
-            WLAN 2.4 GHz — schaltet das 2.4-GHz-Band ein/aus.
-          </label>
+          <label class="form-check-label" for="router-wifi_2ghz" data-i18n="rWifi2"></label>
         </div>
 
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-wifi_5ghz" class="form-check-input router-switch" data-key="wifi_5ghz">
-          <label class="form-check-label" for="router-wifi_5ghz">
-            WLAN 5 GHz — schaltet das 5-GHz-Band ein/aus.
-          </label>
+          <label class="form-check-label" for="router-wifi_5ghz" data-i18n="rWifi5"></label>
         </div>
 
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-dect" class="form-check-input router-switch" data-key="dect">
-          <label class="form-check-label" for="router-dect">
-            DECT-Basis — schaltet die DECT-Basis ein/aus. <em>Vorsicht:</em> trennt alle DECT-Geräte!
-          </label>
+          <label class="form-check-label" for="router-dect" data-i18n="rDect"></label>
         </div>
 
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-aw" class="form-check-input router-switch" data-key="aw">
-          <label class="form-check-label" for="router-aw">
-            Anrufbeantworter — schaltet den Anrufbeantworter ein/aus.
-          </label>
+          <label class="form-check-label" for="router-aw" data-i18n="rAw"></label>
         </div>
 
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-deflection" class="form-check-input router-switch" data-key="deflection">
-          <label class="form-check-label" for="router-deflection">
-            Rufumleitung — schaltet die Rufumleitung ein/aus.
-          </label>
+          <label class="form-check-label" for="router-deflection" data-i18n="rDeflection"></label>
         </div>
 
         <div class="form-check" style="margin-bottom: 0.5rem;">
           <input type="checkbox" id="router-reconnect" class="form-check-input router-switch" data-key="reconnect">
-          <label class="form-check-label" for="router-reconnect">
-            Reconnect — erzwingt eine neue Internet-Verbindung (IP-Wechsel). Trigger-Switch.
-          </label>
+          <label class="form-check-label" for="router-reconnect" data-i18n="rReconnect"></label>
         </div>
       </div>
 
       <details style="margin-top: 1rem;">
-        <summary style="cursor: pointer; color: #6c757d;">FritzBox-User braucht spezielle Berechtigung — Hinweis</summary>
-        <div style="margin-top: 0.5rem; padding: 0.5rem; border-left: 3px solid #6c757d;">
-          Für Router-Switches braucht dein FRITZ!Box-User die Berechtigung
-          <em>"FRITZ!Box-Einstellungen"</em> (zusätzlich zu Smart Home).
-          Setting kannst du in der FritzBox-UI prüfen unter
-          <em>System → FRITZ!Box-Benutzer → [User] → Bearbeiten</em>.
-        </div>
+        <summary style="cursor: pointer; color: #6c757d;" data-i18n="permSummary"></summary>
+        <div style="margin-top: 0.5rem; padding: 0.5rem; border-left: 3px solid #6c757d;" data-i18n="permBody"></div>
       </details>
 
       <!-- v1.3.0: optional WLAN presence (opt-in) -->
       <details id="presenceDetails" style="margin-top: 1rem;">
-        <summary style="cursor: pointer;"><strong>Anwesenheit per WLAN (optional)</strong> — zeigt in HomeKit, ob ein Handy im Heimnetz ist</summary>
+        <summary style="cursor: pointer;" data-i18n="presenceSummary"></summary>
         <div style="margin-top: 0.5rem; padding: 0.5rem; border-left: 3px solid #339DE0;">
-          <p style="font-size: 0.9rem;">
-            Je Gerät ein Sensor (Belegung oder Bewegung). Zuordnung über die IP- oder MAC-Adresse,
-            wie sie die FRITZ!Box unter <em>Heimnetz → Netzwerk</em> anzeigt.
-            <strong>iPhone/iPad:</strong> In den WLAN-Einstellungen des Geräts für das Heim-WLAN
-            <em>Private WLAN-Adresse → Fest</em> (bzw. „Aus“) wählen, WLAN einmal neu verbinden und dann die
-            MAC-Adresse <strong>aus der FRITZ!Box-Oberfläche</strong> nehmen (nicht die am iPhone angezeigte) oder besser
-            dort die IPv4-Adresse dauerhaft zuweisen und die IP eintragen.
-            Die <em>Abmeldeverzögerung</em> verhindert, dass der Sensor springt, wenn ein schlafendes
-            iPhone kurz aus dem WLAN geht (Standard 300 s).
-          </p>
+          <p style="font-size: 0.9rem;" data-i18n="presenceBody"></p>
           <div id="presenceList"></div>
-          <button id="presenceAdd" type="button" class="btn btn-sm btn-outline-primary">+ Gerät hinzufügen</button>
+          <button id="presenceAdd" type="button" class="btn btn-sm btn-outline-primary" data-i18n="presenceAdd">+ Add device</button>
           <div style="margin-top: 0.75rem;">
             <div class="form-check">
               <input type="checkbox" id="presenceAnyone" class="form-check-input">
-              <label class="form-check-label" for="presenceAnyone">Zusätzlicher Sensor <em>„Anyone“</em> (jemand ist zu Hause)</label>
+              <label class="form-check-label" for="presenceAnyone" data-i18n="presenceAnyone">Additional sensor <em>"Anyone"</em> (someone is home)</label>
             </div>
             <div class="form-check">
               <input type="checkbox" id="presenceGuest" class="form-check-input">
-              <label class="form-check-label" for="presenceGuest">Zusätzlicher Sensor <em>„Guest“</em> (Gerät im Gast-WLAN)</label>
+              <label class="form-check-label" for="presenceGuest" data-i18n="presenceGuest">Additional sensor <em>"Guest"</em> (device on the guest Wi-Fi)</label>
             </div>
-            <label for="presenceAccType" style="font-size: 0.9rem; margin-top: 0.25rem;">Typ für Anyone/Guest:</label>
+            <label for="presenceAccType" style="font-size: 0.9rem; margin-top: 0.25rem;" data-i18n="presenceAccType">Type for Anyone/Guest:</label>
             <select id="presenceAccType" class="form-select form-select-sm" style="max-width: 220px; display: inline-block;">
-              <option value="occupancy">Belegungssensor</option>
-              <option value="motion">Bewegungssensor</option>
+              <option value="occupancy" data-i18n="optOccupancySensor">Occupancy sensor</option>
+              <option value="motion" data-i18n="optMotionSensor">Motion sensor</option>
             </select>
           </div>
         </div>
@@ -344,55 +285,38 @@
 
       <!-- v1.4.1: optional FRITZ!Box templates and scenarios as HomeKit switches -->
       <details id="templatesDetails" style="margin-top: 1rem;">
-        <summary style="cursor: pointer;"><strong>Vorlagen und Szenarien (optional)</strong> — FRITZ!Box-Vorlagen wie „Urlaub“ oder „Zuhause“ als Schalter in HomeKit</summary>
+        <summary style="cursor: pointer;" data-i18n="templatesSummary"></summary>
         <div style="margin-top: 0.5rem; padding: 0.5rem; border-left: 3px solid #339DE0;">
-          <p style="font-size: 0.9rem;">
-            Vorlagen und Szenarien legst du in der FRITZ!Box unter <em>Smart Home → Automatisierung</em> an.
-            Jede hier markierte Vorlage erscheint in HomeKit als <strong>Taster</strong>: Einschalten wendet
-            sie an, nach etwa einer Sekunde springt der Schalter zurück auf Aus.
-            Der <strong>Modus-Schalter</strong> ist ein Schalter mit Zustand: Ein wendet die eine Vorlage an,
-            Aus die andere (z. B. „Urlaub“ / „Zuhause“).
-            <br><strong>Achtung:</strong> Eine Vorlage verändert sofort die Heizung und überschreibt auch
-            von Hand verstellte Regler. Dieser Assistent liest die Liste nur, er wendet nichts an.
-          </p>
+          <p style="font-size: 0.9rem;" data-i18n="templatesBody"></p>
           <div id="templatesStatus" style="font-size: 0.9rem; margin-bottom: 0.5rem;"></div>
-          <button id="templatesLoad" type="button" class="btn btn-sm btn-outline-primary">Vorlagen aus der FritzBox laden</button>
+          <button id="templatesLoad" type="button" class="btn btn-sm btn-outline-primary" data-i18n="templatesLoad">Load templates from the FRITZ!Box</button>
           <div id="templatesList" style="margin-top: 0.75rem;"></div>
           <div id="templatesMode" style="margin-top: 0.75rem; display: none;">
             <div class="form-check">
               <input type="checkbox" id="tplModeEnabled" class="form-check-input">
-              <label class="form-check-label" for="tplModeEnabled"><strong>Modus-Schalter</strong> (Schalter mit Zustand)</label>
+              <label class="form-check-label" for="tplModeEnabled" data-i18n="tplModeEnabled"><strong>Mode switch</strong> (switch with state)</label>
             </div>
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-top:0.25rem;">
-              <input type="text" id="tplModeName" class="form-control form-control-sm" style="max-width:180px;" placeholder="Urlaubsmodus">
-              <label style="font-size:0.85rem;">Ein =</label>
+              <input type="text" id="tplModeName" class="form-control form-control-sm" style="max-width:180px;" placeholder="Holiday mode" data-i18n-ph="tplModeName">
+              <label style="font-size:0.85rem;" data-i18n="tplOn">On =</label>
               <select id="tplModeOn" class="form-select form-select-sm" style="max-width:200px;"></select>
-              <label style="font-size:0.85rem;">Aus =</label>
+              <label style="font-size:0.85rem;" data-i18n="tplOff">Off =</label>
               <select id="tplModeOff" class="form-select form-select-sm" style="max-width:200px;"></select>
             </div>
-            <div style="font-size:0.8rem; color: var(--bs-secondary, #6c757d); margin-top:0.25rem;">
-              Die FritzBox meldet nicht, welche Vorlage zuletzt aktiv war. Das Plugin merkt sich deshalb selbst,
-              ob der Modus-Schalter Ein oder Aus steht.
-            </div>
+            <div style="font-size:0.8rem; color: var(--bs-secondary, #6c757d); margin-top:0.25rem;" data-i18n="tplModeNote"></div>
           </div>
         </div>
       </details>
 
       <div class="wizard-nav">
-        <button id="backTo3" class="btn btn-outline-secondary">← Zurück zu Schritt 3</button>
-        <button id="goTo5" class="btn btn-primary">Weiter zu Schritt 5 →</button>
+        <button id="backTo3" class="btn btn-outline-secondary" data-i18n="back3">← Back to step 3</button>
+        <button id="goTo5" class="btn btn-primary" data-i18n="next5">Continue to step 5 →</button>
       </div>
     </div>
 
     <!-- ============ STEP 5 — Save + Apply ============ -->
     <div class="step-pane" id="step-5">
-      <div class="alert alert-info">
-        <strong>Schritt 5 — Prüfen und speichern</strong><br>
-        Prüfe die Zusammenfassung. Gespeichert wird unten rechts im Fenster mit
-        <strong>Save</strong> (deutsche Oberfläche: <strong>Speichern</strong>). Homebridge
-        bietet danach an, die FritzBox-Child-Bridge neu zu starten; erst dann wird die
-        Änderung wirksam.
-      </div>
+      <div class="alert alert-info" data-i18n="intro5"></div>
 
       <div id="saveSummary" style="margin-top: 1rem;"></div>
 
@@ -400,25 +324,249 @@
       <div id="saveDiff" style="margin-top: 1rem;"></div>
 
       <details style="margin-top: 1rem;">
-        <summary style="cursor: pointer;">Generierte Plugin-Config anzeigen (JSON-Vorschau)</summary>
+        <summary style="cursor: pointer;" data-i18n="jsonPreview">Show generated plugin config (JSON preview)</summary>
         <pre id="savePreview" style="background: var(--bs-tertiary-bg, #f8f9fa); padding: 1rem; border-radius: 0.5rem; overflow-x: auto; max-height: 400px; font-size: 0.75rem; margin-top: 0.5rem;"></pre>
       </details>
 
       <div id="saveResult" style="margin-top: 1rem;"></div>
 
       <div class="wizard-nav">
-        <button id="backTo4" class="btn btn-outline-secondary">← Zurück zu Schritt 4</button>
+        <button id="backTo4" class="btn btn-outline-secondary" data-i18n="back4">← Back to step 4</button>
       </div>
     </div>
   </div>
   <div class="card-footer text-center text-muted" style="font-size: 0.8rem;">
-    Ein Projekt der
+    <span data-i18n="footer">A project by</span>
     <a href="https://www.we-success.de" target="_blank" rel="noopener noreferrer">WE SUCCESS Consulting GmbH</a>
   </div>
 </div>
 
 <script>
   (() => {
+    // ============ v1.4.4: language (German or English) ============
+    // German when the Homebridge UI runs in German, English otherwise.
+    // Each entry: [German, English]. {name} placeholders are filled by t().
+    const I18N = {
+      stepName1: ['FritzBox-Verbindung', 'FRITZ!Box connection'],
+      stepName2: ['Geräte-Auswahl', 'Devices'],
+      stepName4: ['Router-Switches', 'Router switches'],
+      stepName5: ['Speichern', 'Save'],
+      intro1: [
+        '<strong>Schritt 1 — FritzBox-Verbindung</strong><br>Trage hier die Verbindungsdaten zu deiner FritzBox ein. Du brauchst einen dedizierten FRITZ!Box-User mit der Berechtigung <em>"Smart Home"</em> (FritzBox-UI → System → FRITZ!Box-Benutzer → Bearbeiten).',
+        '<strong>Step 1 — FRITZ!Box connection</strong><br>Enter the connection details of your FRITZ!Box. You need a dedicated FRITZ!Box user with the <em>"Smart Home"</em> permission (FRITZ!Box UI → System → FRITZ!Box Users → Edit).',
+      ],
+      intro2: [
+        '<strong>Schritt 2 — Geräte-Auswahl</strong><br>Wir haben deine FritzBox abgefragt. Wähle aus, welche Geräte du in HomeKit nutzen möchtest. Der vorgeschlagene Typ wurde automatisch anhand der Geräte-Eigenschaften erkannt — du kannst ihn pro Gerät überschreiben falls nötig.',
+        '<strong>Step 2 — Devices</strong><br>We have queried your FRITZ!Box. Choose which devices you want to use in HomeKit. The suggested type was detected automatically from the device properties — you can change it per device if needed.',
+      ],
+      intro3: [
+        '<strong>Schritt 3 — Smart Energy 250 (OBIS-Reader)</strong><br>Falls deine FritzBox einen Smart Energy 250 mit ISKRA/Iskra-Stromzähler hat: hier kannst du die 4 HomeKit-Tiles für aktuelle Leistung (W) und kumulierte Energie (kWh) je Richtung (Bezug + Einspeisung) anlegen.',
+        '<strong>Step 3 — Smart Energy 250 (OBIS reader)</strong><br>If your FRITZ!Box has a Smart Energy 250 on an ISKRA electricity meter, you can create the four HomeKit tiles here: current power (W) and cumulative energy (kWh) for each direction (import + feed-in).',
+      ],
+      intro4: [
+        '<strong>Schritt 4 — FritzBox Router-Switches (optional)</strong><br>Falls du Router-Funktionen wie <em>Gast-WLAN</em>, <em>WPS</em>, oder <em>DECT-Basis</em> als HomeKit-Tile haben willst, kannst du diese unten auswählen. Standard ist <em>nichts ausgewählt</em> — wir empfehlen nur die zu aktivieren die du wirklich brauchst (weniger Tiles in Apple Home = übersichtlicher).',
+        '<strong>Step 4 — FRITZ!Box router switches (optional)</strong><br>If you want router functions such as <em>guest Wi-Fi</em>, <em>WPS</em> or the <em>DECT base</em> as HomeKit tiles, select them below. By default <em>nothing is selected</em> — we recommend enabling only what you really need (fewer tiles in Apple Home = clearer).',
+      ],
+      intro5: [
+        '<strong>Schritt 5 — Prüfen und speichern</strong><br>Prüfe die Zusammenfassung. Gespeichert wird unten rechts im Fenster mit <strong>Save</strong> (deutsche Oberfläche: <strong>Speichern</strong>). Homebridge bietet danach an, die FritzBox-Child-Bridge neu zu starten; erst dann wird die Änderung wirksam.',
+        '<strong>Step 5 — Review and save</strong><br>Review the summary. Save with the <strong>Save</strong> button at the bottom right of the window. Homebridge then offers to restart the FRITZ!Box child bridge; the change only takes effect after that.',
+      ],
+      host: ['FritzBox-IP-Adresse', 'FRITZ!Box IP address'],
+      ssl: ['SSL aktiviert', 'SSL enabled'],
+      tr064: ['TR-064 aktiviert', 'TR-064 enabled'],
+      username: ['FritzBox-User', 'FRITZ!Box user'],
+      password: ['Passwort', 'Password'],
+      testBtn: ['Verbindung testen', 'Test connection'],
+      testing: ['Teste…', 'Testing…'],
+      loadingDevices: ['Lade Geräte…', 'Loading devices…'],
+      back1: ['← Zurück zu Schritt 1', '← Back to step 1'],
+      back2: ['← Zurück zu Schritt 2', '← Back to step 2'],
+      back3: ['← Zurück zu Schritt 3', '← Back to step 3'],
+      back4: ['← Zurück zu Schritt 4', '← Back to step 4'],
+      next2: ['Weiter zu Schritt 2 →', 'Continue to step 2 →'],
+      next3: ['Weiter zu Schritt 3 →', 'Continue to step 3 →'],
+      next4: ['Weiter zu Schritt 4 →', 'Continue to step 4 →'],
+      next5: ['Weiter zu Schritt 5 →', 'Continue to step 5 →'],
+      energyDisplay: ['Anzeige-Typ in Apple Home:', 'Display type in Apple Home:'],
+      energyTemp: [
+        '<strong>Temperatur-Sensor (°C)</strong> — bekommt automatisch eigene Tiles im Raum-View. Einheit °C ist semantisch falsch aber prominenter dargestellt.',
+        '<strong>Temperature sensor (°C)</strong> — automatically gets its own tiles in the room view. The °C unit is semantically wrong but displayed more prominently.',
+      ],
+      energyLight: [
+        '<strong>Licht-Sensor (lx)</strong> — Apple Home behandelt sie als passive Sensoren (oben im Status-Bereich). Per Long-Press kannst du sie als Favorit ins Home-Tab holen. Einheit lx ist abstrakter als °C, viele User finden\'s weniger irreführend.',
+        '<strong>Light sensor (lx)</strong> — Apple Home treats them as passive sensors (in the status area at the top). Long-press to add them to the Home tab as favourites. The lx unit is more abstract than °C; many users find it less misleading.',
+      ],
+      rWifiGuest: ['<strong>Gast-WLAN</strong> — schaltet das Gast-WLAN ein/aus. Empfohlen.', '<strong>Guest Wi-Fi</strong> — turns the guest Wi-Fi on/off. Recommended.'],
+      rWps: ['<strong>WPS</strong> — startet den WPS-Pairing-Modus (2 Min Auto-Stop). Empfohlen.', '<strong>WPS</strong> — starts WPS pairing mode (stops automatically after 2 min). Recommended.'],
+      rWifi2: ['WLAN 2.4 GHz — schaltet das 2.4-GHz-Band ein/aus.', 'Wi-Fi 2.4 GHz — turns the 2.4 GHz band on/off.'],
+      rWifi5: ['WLAN 5 GHz — schaltet das 5-GHz-Band ein/aus.', 'Wi-Fi 5 GHz — turns the 5 GHz band on/off.'],
+      rDect: ['DECT-Basis — schaltet die DECT-Basis ein/aus. <em>Vorsicht:</em> trennt alle DECT-Geräte!', 'DECT base — turns the DECT base on/off. <em>Caution:</em> disconnects all DECT devices!'],
+      rAw: ['Anrufbeantworter — schaltet den Anrufbeantworter ein/aus.', 'Answering machine — turns the answering machine on/off.'],
+      rDeflection: ['Rufumleitung — schaltet die Rufumleitung ein/aus.', 'Call deflection — turns call deflection on/off.'],
+      rReconnect: ['Reconnect — erzwingt eine neue Internet-Verbindung (IP-Wechsel). Trigger-Switch.', 'Reconnect — forces a new internet connection (new IP address). Trigger switch.'],
+      permSummary: ['FritzBox-User braucht spezielle Berechtigung — Hinweis', 'The FRITZ!Box user needs a special permission — note'],
+      permBody: [
+        'Für Router-Switches braucht dein FRITZ!Box-User die Berechtigung <em>"FRITZ!Box-Einstellungen"</em> (zusätzlich zu Smart Home). Setting kannst du in der FritzBox-UI prüfen unter <em>System → FRITZ!Box-Benutzer → [User] → Bearbeiten</em>.',
+        'For router switches your FRITZ!Box user needs the <em>"FRITZ!Box Settings"</em> permission (in addition to Smart Home). You can check this in the FRITZ!Box UI under <em>System → FRITZ!Box Users → [user] → Edit</em>.',
+      ],
+      presenceSummary: [
+        '<strong>Anwesenheit per WLAN (optional)</strong> — zeigt in HomeKit, ob ein Handy im Heimnetz ist',
+        '<strong>Presence via Wi-Fi (optional)</strong> — shows in HomeKit whether a phone is on the home network',
+      ],
+      presenceBody: [
+        'Je Gerät ein Sensor (Belegung oder Bewegung). Zuordnung über die IP- oder MAC-Adresse, wie sie die FRITZ!Box unter <em>Heimnetz → Netzwerk</em> anzeigt. <strong>iPhone/iPad:</strong> In den WLAN-Einstellungen des Geräts für das Heim-WLAN <em>Private WLAN-Adresse → Fest</em> (bzw. „Aus“) wählen, WLAN einmal neu verbinden und dann die MAC-Adresse <strong>aus der FRITZ!Box-Oberfläche</strong> nehmen (nicht die am iPhone angezeigte) oder besser dort die IPv4-Adresse dauerhaft zuweisen und die IP eintragen. Die <em>Abmeldeverzögerung</em> verhindert, dass der Sensor springt, wenn ein schlafendes iPhone kurz aus dem WLAN geht (Standard 300 s).',
+        'One sensor per device (occupancy or motion). The device is matched by its IP or MAC address as shown by the FRITZ!Box under <em>Home Network → Network</em>. <strong>iPhone/iPad:</strong> in the device\'s Wi-Fi settings for your home network, set <em>Private Wi-Fi Address → Fixed</em> (or off), reconnect to the Wi-Fi once and then use the MAC address <strong>from the FRITZ!Box UI</strong> (not the one shown on the iPhone) — or better, always assign the same IPv4 address there and enter that IP. The <em>off delay</em> keeps the sensor from flipping when a sleeping iPhone briefly leaves the Wi-Fi (default 300 s).',
+      ],
+      presenceAdd: ['+ Gerät hinzufügen', '+ Add device'],
+      presenceAnyone: ['Zusätzlicher Sensor <em>„Anyone“</em> (jemand ist zu Hause)', 'Additional sensor <em>"Anyone"</em> (someone is home)'],
+      presenceGuest: ['Zusätzlicher Sensor <em>„Guest“</em> (Gerät im Gast-WLAN)', 'Additional sensor <em>"Guest"</em> (device on the guest Wi-Fi)'],
+      presenceAccType: ['Typ für Anyone/Guest:', 'Type for Anyone/Guest:'],
+      optOccupancySensor: ['Belegungssensor', 'Occupancy sensor'],
+      optMotionSensor: ['Bewegungssensor', 'Motion sensor'],
+      optOccupancy: ['Belegung', 'Occupancy'],
+      optMotion: ['Bewegung', 'Motion'],
+      pActive: ['Aktiv', 'Active'],
+      pName: ['Name, z.B. iPhone Anna', "Name, e.g. Anna's iPhone"],
+      pAddress: ['IP oder MAC', 'IP or MAC'],
+      pOffDelay: ['Abmeldung nach', 'Off after'],
+      pRemove: ['Entfernen', 'Remove'],
+      templatesSummary: [
+        '<strong>Vorlagen und Szenarien (optional)</strong> — FRITZ!Box-Vorlagen wie „Urlaub“ oder „Zuhause“ als Schalter in HomeKit',
+        '<strong>Templates and scenarios (optional)</strong> — FRITZ!Box templates such as "Holiday" or "Home" as switches in HomeKit',
+      ],
+      templatesBody: [
+        'Vorlagen und Szenarien legst du in der FRITZ!Box unter <em>Smart Home → Automatisierung</em> an. Jede hier markierte Vorlage erscheint in HomeKit als <strong>Taster</strong>: Einschalten wendet sie an, nach etwa einer Sekunde springt der Schalter zurück auf Aus. Der <strong>Modus-Schalter</strong> ist ein Schalter mit Zustand: Ein wendet die eine Vorlage an, Aus die andere (z. B. „Urlaub“ / „Zuhause“).<br><strong>Achtung:</strong> Eine Vorlage verändert sofort die Heizung und überschreibt auch von Hand verstellte Regler. Dieser Assistent liest die Liste nur, er wendet nichts an.',
+        'You create templates and scenarios in the FRITZ!Box under <em>Smart Home → Automation</em>. Every template ticked here appears in HomeKit as a <strong>push button</strong>: turning it on applies the template, after about one second the switch turns off again. The <strong>mode switch</strong> is a switch with state: on applies one template, off the other (e.g. "Holiday" / "Home").<br><strong>Caution:</strong> a template changes the heating immediately and also overwrites thermostats adjusted by hand. This wizard only reads the list, it applies nothing.',
+      ],
+      templatesLoad: ['Vorlagen aus der FritzBox laden', 'Load templates from the FRITZ!Box'],
+      tplModeEnabled: ['<strong>Modus-Schalter</strong> (Schalter mit Zustand)', '<strong>Mode switch</strong> (switch with state)'],
+      tplModeName: ['Urlaubsmodus', 'Holiday mode'],
+      tplOn: ['Ein =', 'On ='],
+      tplOff: ['Aus =', 'Off ='],
+      tplModeNote: [
+        'Die FritzBox meldet nicht, welche Vorlage zuletzt aktiv war. Das Plugin merkt sich deshalb selbst, ob der Modus-Schalter Ein oder Aus steht.',
+        'The FRITZ!Box does not report which template was applied last. The plugin therefore remembers itself whether the mode switch is on or off.',
+      ],
+      jsonPreview: ['Generierte Plugin-Config anzeigen (JSON-Vorschau)', 'Show generated plugin config (JSON preview)'],
+      footer: ['Ein Projekt der', 'A project by'],
+      // dynamic texts
+      needHostUserPw: ['Bitte Host, User und Passwort eintragen.', 'Please enter host, user and password.'],
+      connOk: ['✓ Verbindung erfolgreich', '✓ Connection successful'],
+      connFailed: ['✗ Verbindung fehlgeschlagen', '✗ Connection failed'],
+      unknownError: ['Unbekannter Fehler', 'Unknown error'],
+      serverError: ['Server-Fehler:', 'Server error:'],
+      queryingDevices: ['Frage FritzBox-Geräteliste ab…', 'Reading the FRITZ!Box device list…'],
+      devicesError: ['Fehler beim Abrufen der Geräte:', 'Error reading the devices:'],
+      unknown: ['unbekannt', 'unknown'],
+      noDevices: ['Keine Smart-Home-Geräte auf der FritzBox gefunden.', 'No smart home devices found on the FRITZ!Box.'],
+      accThermostat: ['Thermostat (HKR)', 'Thermostat'],
+      accLightbulb: ['Lampe', 'Light bulb'],
+      accSwitch: ['Steckdose / Schalter', 'Plug / switch'],
+      accTemperature: ['Temperatur-Sensor', 'Temperature sensor'],
+      accContact: ['Fenster-/Tür-Sensor', 'Window/door sensor'],
+      accButton: ['Taster', 'Push button'],
+      accEnergy: ['Energy-Reader (OBIS Sub-AIN)', 'Energy reader (OBIS sub-AIN)'],
+      accEnergyMeter: ['Energy-Meter (Outlet, Eve)', 'Energy meter (outlet, Eve)'],
+      accSkip: ['— ignorieren —', '— ignore —'],
+      badgeBattery: ['Batterie', 'Battery'],
+      badgeTemperature: ['Temperatur', 'Temperature'],
+      badgeColour: ['Farbe', 'Colour'],
+      noTemplates: ['In der FritzBox sind keine Vorlagen oder Szenarien angelegt.', 'There are no templates or scenarios in the FRITZ!Box.'],
+      kindScenario: ['Szenario · {n} Vorlagen', 'Scenario · {n} templates'],
+      kindTemplate: ['Vorlage · {n} Gerät(e)/Gruppe(n)', 'Template · {n} device(s)/group(s)'],
+      tplNamePh: ['Name in HomeKit (optional)', 'Name in HomeKit (optional)'],
+      scenarioSuffix: [' (Szenario)', ' (scenario)'],
+      testFirst: ['Erst in Schritt 1 die Verbindung testen.', 'Test the connection in step 1 first.'],
+      readingTemplates: ['Lese Vorlagen aus der FritzBox …', 'Reading templates from the FRITZ!Box …'],
+      templatesError: ['Fehler beim Lesen der Vorlagen.', 'Error reading the templates.'],
+      on: ['an', 'on'],
+      off: ['aus', 'off'],
+      dRouterRemoved: ['Router-Switch <code>{k}</code> entfernt', 'Router switch <code>{k}</code> removed'],
+      dRouterAdded: ['Router-Switch <code>{k}</code> hinzugefügt', 'Router switch <code>{k}</code> added'],
+      dNew: ['Neu:', 'New:'],
+      dRemoved: ['Entfernt:', 'Removed:'],
+      dWas: ['war', 'was'],
+      dPresence: ['Anwesenheit: {a} → {b} aktive(r) Sensor(en)', 'Presence: {a} → {b} active sensor(s)'],
+      dTplButtons: ['{n} Taster', '{n} push button(s)'],
+      dTplMode: [' + Modus-Schalter', ' + mode switch'],
+      dTpl: ['Vorlagen/Szenarien: {a} → {b}', 'Templates/scenarios: {a} → {b}'],
+      dNoChanges: [
+        '<strong>Keine Änderungen</strong> gegenüber der aktuellen <code>config.json</code>. Du kannst trotzdem speichern (no-op) oder den Wizard verlassen.',
+        '<strong>No changes</strong> compared with the current <code>config.json</code>. You can still save (no-op) or leave the wizard.',
+      ],
+      dChanges: ['📝 Änderungen gegenüber der aktuellen Konfiguration ({n}):', '📝 Changes compared with the current configuration ({n}):'],
+      sTplNone: ['<strong>0</strong> Vorlagen/Szenarien als Schalter (optional)', '<strong>0</strong> templates/scenarios as switches (optional)'],
+      sTplButtons: ['<strong>{n}</strong> Vorlage(n)/Szenario(s) als Taster', '<strong>{n}</strong> template(s)/scenario(s) as push buttons'],
+      sTplMode: ['Modus-Schalter <em>{name}</em> (Ein = {on}, Aus = {off})', 'Mode switch <em>{name}</em> (on = {on}, off = {off})'],
+      sTitle: ['📦 Konfigurations-Zusammenfassung', '📦 Configuration summary'],
+      sDevices: ['<strong>{n}</strong> Smart-Home-Gerät(e) (Thermostate, Lampen, Sensoren, Schalter)', '<strong>{n}</strong> smart home device(s) (thermostats, light bulbs, sensors, switches)'],
+      sEnergy: ['<strong>{n}</strong> Energy-Tile(s) für FRITZ!Smart Energy 250 OBIS-Reader', '<strong>{n}</strong> energy tile(s) for the FRITZ!Smart Energy 250 OBIS reader'],
+      sRouter: ['<strong>{n}</strong> Router-Switch(es) als HomeKit-Tiles', '<strong>{n}</strong> router switch(es) as HomeKit tiles'],
+      sPresence: ['<strong>{n}</strong> Anwesenheitssensor(en) (WLAN, optional)', '<strong>{n}</strong> presence sensor(s) (Wi-Fi, optional)'],
+      notSaved: [
+        '<strong>Nicht gespeichert:</strong> Die neue Konfiguration enthält keine Smart-Home-Geräte, die bisherige {n}. Bitte zurück zu Schritt 2 und die Geräteliste vollständig laden lassen.',
+        '<strong>Not saved:</strong> the new configuration contains no smart home devices, the current one has {n}. Please go back to step 2 and let the device list load completely.',
+      ],
+      readyToSave: [
+        '<strong>Bereit zum Speichern.</strong> Klicke unten rechts auf <strong>Save</strong> bzw. <strong>Speichern</strong>. Homebridge schließt dann dieses Fenster und bietet den Neustart der FritzBox-Child-Bridge an.',
+        '<strong>Ready to save.</strong> Click <strong>Save</strong> at the bottom right. Homebridge then closes this window and offers to restart the FRITZ!Box child bridge.',
+      ],
+      handoverFailed: ['<strong>Konfiguration konnte nicht übergeben werden:</strong>', '<strong>Could not hand over the configuration:</strong>'],
+      noObis: [
+        'Keine OBIS-Sub-AINs in der Geräte-Auswahl gefunden. Falls du eine FRITZ!Smart Energy 250 hast und in Schritt 2 die Sub-AINs (z.B. <code>XYZ-1</code> und <code>XYZ-2</code>) als <em>Energy-Reader</em> markiert hast, erscheinen sie hier. Sonst direkt weiter zu Schritt 4.',
+        'No OBIS sub-AINs found in the device selection. If you have a FRITZ!Smart Energy 250 and marked its sub-AINs (e.g. <code>XYZ-1</code> and <code>XYZ-2</code>) as <em>energy reader</em> in step 2, they appear here. Otherwise continue to step 4.',
+      ],
+      tileCurrentConsumption: ['Aktueller Verbrauch', 'Current consumption'],
+      tileTotalConsumption: ['Gesamt Verbrauch', 'Total consumption'],
+      tileCurrentFeedIn: ['Aktuelle Einspeisung', 'Current feed-in'],
+      tileTotalFeedIn: ['Gesamt Einspeisung', 'Total feed-in'],
+      obisOnlyOne: [
+        '<strong>Hinweis:</strong> Nur {dir} ist konfiguriert. Bei PV-Anlagen sind normalerweise beide Richtungen vorhanden. Falls die andere Seite auch da sein soll: zurück zu Schritt 2, dort beide Sub-AINs als <em>Energy-Reader</em> markieren.',
+        '<strong>Note:</strong> only {dir} is configured. PV systems normally have both directions. If you want the other side as well, go back to step 2 and mark both sub-AINs as <em>energy reader</em>.',
+      ],
+      dirImport: ['die Bezugs-Richtung (-1)', 'the import direction (-1)'],
+      dirExport: ['die Einspeisungs-Richtung (-2)', 'the feed-in direction (-2)'],
+      chanCurrent: ['momentan', 'current'],
+      chanTotal: ['kumuliert', 'cumulative'],
+      tileName: ['Tile-Name ({chan}, {unit})', 'Tile name ({chan}, {unit})'],
+      obisReader: ['OBIS-Reader:', 'OBIS reader:'],
+      obisImport: ['📥 Bezug (Sub-AIN {ain})', '📥 Import (sub-AIN {ain})'],
+      obisExport: ['📤 Einspeisung (Sub-AIN {ain})', '📤 Feed-in (sub-AIN {ain})'],
+      obisFound: ['✓ {n} OBIS-Reader erkannt', '✓ {n} OBIS reader(s) detected'],
+      obisInfo: [
+        'Pro Sub-AIN werden 2 Tiles angelegt (aktuelle Leistung in W + kumulierte Energie in kWh). Du kannst die Tile-Namen unten anpassen. Apple Home zeigt °C als Einheit, der Zahlenwert ist aber W bzw. kWh.',
+        'Two tiles are created per sub-AIN (current power in W + cumulative energy in kWh). You can change the tile names below. Apple Home shows °C as the unit, but the value is W or kWh.',
+      ],
+    };
+    let LANG = 'en';
+    // tr() is the same as t(), for code where a local variable is called t
+    const tr = (key, vars) => t(key, vars);
+    function t(key, vars) {
+      const entry = I18N[key];
+      let s = entry ? entry[LANG === 'de' ? 0 : 1] : key;
+      if (vars) for (const [k, v] of Object.entries(vars)) s = s.split('{' + k + '}').join(String(v));
+      return s;
+    }
+    function applyI18n() {
+      document.documentElement.lang = LANG;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        el.innerHTML = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+        el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+      });
+    }
+    applyI18n();
+    (async () => {
+      try {
+        const lang = await homebridge.i18nCurrentLang();
+        LANG = String(lang || '').toLowerCase().startsWith('de') ? 'de' : 'en';
+      } catch (e) {
+        LANG = (navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en';
+      }
+      applyI18n();
+    })();
+
     // Wizard state — persists across step transitions
     const wizardState = {
       connection: null,           // { host, port, ssl, tr064, username, password } after step 1 success
@@ -550,6 +698,7 @@
       testResult.innerHTML = '';
 
       const payload = {
+        lang: LANG,
         host: inputs.host.value.trim(),
         port: parseInt(inputs.port.value, 10) || 49000,
         ssl: inputs.ssl.checked,
@@ -560,12 +709,12 @@
 
       if (!payload.host || !payload.username || !payload.password) {
         testResult.innerHTML =
-          '<div class="alert alert-warning">Bitte Host, User und Passwort eintragen.</div>';
+          '<div class="alert alert-warning">' + t('needHostUserPw') + '</div>';
         return;
       }
 
       testBtn.disabled = true;
-      testBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Teste…';
+      testBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> ' + t('testing');
 
       try {
         const response = await homebridge.request('/test-connection', payload);
@@ -575,11 +724,11 @@
 
           testResult.innerHTML =
             '<div class="alert alert-success">' +
-            '<strong>✓ Verbindung erfolgreich</strong><br>' +
+            '<strong>' + t('connOk') + '</strong><br>' +
             response.message +
             '</div>' +
             '<div class="text-center" style="margin-top: 1rem;">' +
-            '<button id="nextToStep2" class="btn btn-success">Weiter zu Schritt 2 →</button>' +
+            '<button id="nextToStep2" class="btn btn-success">' + t('next2') + '</button>' +
             '</div>';
 
           document.getElementById('nextToStep2').addEventListener('click', () => {
@@ -589,8 +738,8 @@
         } else {
           testResult.innerHTML =
             '<div class="alert alert-danger">' +
-            '<strong>✗ Verbindung fehlgeschlagen</strong><br>' +
-            (response.error || 'Unbekannter Fehler') +
+            '<strong>' + t('connFailed') + '</strong><br>' +
+            (response.error || t('unknownError')) +
             (response.code ? ' <code>(' + response.code + ')</code>' : '') +
             (response.hint ? '<br><em>' + response.hint + '</em>' : '') +
             '</div>';
@@ -598,11 +747,11 @@
       } catch (err) {
         testResult.innerHTML =
           '<div class="alert alert-danger">' +
-          '<strong>Server-Fehler:</strong> ' + (err.message || String(err)) +
+          '<strong>' + t('serverError') + '</strong> ' + (err.message || String(err)) +
           '</div>';
       } finally {
         testBtn.disabled = false;
-        testBtn.innerHTML = 'Verbindung testen';
+        testBtn.innerHTML = t('testBtn');
       }
     });
 
@@ -613,16 +762,16 @@
       goTo3.disabled = true;
       deviceList.innerHTML =
         '<div class="text-center text-muted" style="padding: 2rem;">' +
-        '<span class="spinner-border spinner-border-sm"></span> Frage FritzBox-Geräteliste ab…' +
+        '<span class="spinner-border spinner-border-sm"></span> ' + t('queryingDevices') +
         '</div>';
 
       try {
-        const response = await homebridge.request('/discover-devices', wizardState.connection);
+        const response = await homebridge.request('/discover-devices', { ...wizardState.connection, lang: LANG });
 
         if (!response.ok) {
           deviceList.innerHTML =
-            '<div class="alert alert-danger">Fehler beim Abrufen der Geräte: ' +
-            (response.error || 'unbekannt') + '</div>';
+            '<div class="alert alert-danger">' + t('devicesError') + ' ' +
+            (response.error || t('unknown')) + '</div>';
           return;
         }
 
@@ -631,28 +780,28 @@
 
         if (wizardState.discoveredDevices.length === 0) {
           deviceList.innerHTML =
-            '<div class="alert alert-warning">Keine Smart-Home-Geräte auf der FritzBox gefunden.</div>';
+            '<div class="alert alert-warning">' + t('noDevices') + '</div>';
           return;
         }
 
         renderDevices();
       } catch (err) {
         deviceList.innerHTML =
-          '<div class="alert alert-danger">Server-Fehler: ' + (err.message || String(err)) + '</div>';
+          '<div class="alert alert-danger">' + t('serverError') + ' ' + (err.message || String(err)) + '</div>';
       }
     }
 
     function renderDevices() {
       const accTypeOptions = [
-        { value: 'thermostat', label: 'Thermostat (HKR)' },
-        { value: 'lightbulb', label: 'Lampe' },
-        { value: 'switch', label: 'Steckdose / Schalter' },
-        { value: 'temperature', label: 'Temperatur-Sensor' },
-        { value: 'contact', label: 'Fenster-/Tür-Sensor' },
-        { value: 'button', label: 'Taster' },
-        { value: 'energy-temperature', label: 'Energy-Reader (OBIS Sub-AIN)' },
-        { value: 'energy-meter', label: 'Energy-Meter (Outlet, Eve)' },
-        { value: 'skip', label: '— ignorieren —' },
+        { value: 'thermostat', label: t('accThermostat') },
+        { value: 'lightbulb', label: t('accLightbulb') },
+        { value: 'switch', label: t('accSwitch') },
+        { value: 'temperature', label: t('accTemperature') },
+        { value: 'contact', label: t('accContact') },
+        { value: 'button', label: t('accButton') },
+        { value: 'energy-temperature', label: t('accEnergy') },
+        { value: 'energy-meter', label: t('accEnergyMeter') },
+        { value: 'skip', label: t('accSkip') },
       ];
 
       // Phase G: index existing smarthome entries by AIN for quick lookup.
@@ -702,10 +851,10 @@
 
         // Build feature badges
         const badges = [];
-        if (d.flags.hasBattery) badges.push('<span class="badge bg-secondary">Batterie</span>');
-        if (d.flags.hasTemperature) badges.push('<span class="badge bg-info">Temperatur</span>');
+        if (d.flags.hasBattery) badges.push('<span class="badge bg-secondary">' + t('badgeBattery') + '</span>');
+        if (d.flags.hasTemperature) badges.push('<span class="badge bg-info">' + t('badgeTemperature') + '</span>');
         if (d.flags.hasPowermeter) badges.push('<span class="badge bg-warning text-dark">Powermeter</span>');
-        if (d.flags.hasColorcontrol) badges.push('<span class="badge bg-success">Farbe</span>');
+        if (d.flags.hasColorcontrol) badges.push('<span class="badge bg-success">' + t('badgeColour') + '</span>');
         if (d.flags.isObisSubain) badges.push('<span class="badge bg-primary">OBIS ' +
           (d.flags.obisDirection === 'consumption' ? '1.x' : '2.x') + '</span>');
         if (!d.online) badges.push('<span class="badge bg-danger">OFFLINE</span>');
@@ -729,7 +878,7 @@
             </div>
             <div class="device-meta">
               ${badges.join(' ')}
-              <em>${escapeHtml(d.reasonDe)}</em>
+              <em>${escapeHtml(LANG === 'de' ? d.reasonDe : d.reasonEn || d.reasonDe)}</em>
             </div>
           </div>
         `;
@@ -798,16 +947,16 @@
       row.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.5rem;';
       if (typeof e.onDelay === 'number') row.dataset.onDelay = String(e.onDelay);
       row.innerHTML = `
-        <input type="checkbox" class="form-check-input p-active" title="Aktiv" ${e.active ? 'checked' : ''}>
-        <input type="text" class="form-control form-control-sm p-name" placeholder="Name, z.B. iPhone Anna" style="max-width:180px;" value="${escapeHtml(e.name || '')}">
-        <input type="text" class="form-control form-control-sm p-address" placeholder="IP oder MAC" style="max-width:170px;" value="${escapeHtml(e.address || '')}">
+        <input type="checkbox" class="form-check-input p-active" title="${t('pActive')}" ${e.active ? 'checked' : ''}>
+        <input type="text" class="form-control form-control-sm p-name" placeholder="${escapeHtml(t('pName'))}" style="max-width:180px;" value="${escapeHtml(e.name || '')}">
+        <input type="text" class="form-control form-control-sm p-address" placeholder="${t('pAddress')}" style="max-width:170px;" value="${escapeHtml(e.address || '')}">
         <select class="form-select form-select-sm p-acctype" style="max-width:150px;">
-          <option value="occupancy" ${e.accType !== 'motion' ? 'selected' : ''}>Belegung</option>
-          <option value="motion" ${e.accType === 'motion' ? 'selected' : ''}>Bewegung</option>
+          <option value="occupancy" ${e.accType !== 'motion' ? 'selected' : ''}>${t('optOccupancy')}</option>
+          <option value="motion" ${e.accType === 'motion' ? 'selected' : ''}>${t('optMotion')}</option>
         </select>
-        <label style="font-size:0.8rem;">Abmeldung nach
+        <label style="font-size:0.8rem;">${t('pOffDelay')}
           <input type="number" min="0" class="form-control form-control-sm p-offdelay" style="width:80px; display:inline-block;" value="${typeof e.offDelay === 'number' ? e.offDelay : 300}"> s</label>
-        <button type="button" class="btn btn-sm btn-outline-danger p-remove" title="Entfernen">✕</button>
+        <button type="button" class="btn btn-sm btn-outline-danger p-remove" title="${t('pRemove')}">✕</button>
       `;
       row.querySelector('.p-remove').addEventListener('click', () => row.remove());
       presenceList.appendChild(row);
@@ -887,7 +1036,7 @@
       });
 
       if (!fritzTemplates.length) {
-        templatesList.innerHTML = '<div class="alert alert-secondary" style="font-size:0.9rem;">In der FritzBox sind keine Vorlagen oder Szenarien angelegt.</div>';
+        templatesList.innerHTML = '<div class="alert alert-secondary" style="font-size:0.9rem;">' + t('noTemplates') + '</div>';
         templatesMode.style.display = 'none';
         return;
       }
@@ -896,14 +1045,14 @@
         .map((t) => {
           const id = 'tpl-' + t.identifier.replace(/[^A-Za-z0-9_-]/g, '_');
           const kind = t.isScenario
-            ? `<span class="badge bg-info text-dark">Szenario · ${t.subCount} Vorlagen</span>`
-            : `<span class="badge bg-secondary">Vorlage · ${t.deviceCount} Gerät(e)/Gruppe(n)</span>`;
+            ? `<span class="badge bg-info text-dark">${tr('kindScenario', { n: t.subCount })}</span>`
+            : `<span class="badge bg-secondary">${tr('kindTemplate', { n: t.deviceCount })}</span>`;
           return `
             <div class="device-card tpl-row" data-identifier="${escapeHtml(t.identifier)}" style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.5rem;">
               <input type="checkbox" class="form-check-input tpl-include" id="${id}" ${included.has(t.identifier) ? 'checked' : ''}>
               <label for="${id}" style="min-width:180px;"><strong>${escapeHtml(t.name)}</strong></label>
               ${kind}
-              <input type="text" class="form-control form-control-sm tpl-name" style="max-width:200px;" placeholder="Name in HomeKit (optional)" value="${escapeHtml(names[t.identifier] || '')}">
+              <input type="text" class="form-control form-control-sm tpl-name" style="max-width:200px;" placeholder="${tr('tplNamePh')}" value="${escapeHtml(names[t.identifier] || '')}">
             </div>`;
         })
         .join('');
@@ -911,7 +1060,7 @@
       // mode switch
       const mode = existing.modeSwitch || {};
       const options = fritzTemplates
-        .map((t) => `<option value="${escapeHtml(t.identifier)}">${escapeHtml(t.name)}${t.isScenario ? ' (Szenario)' : ''}</option>`)
+        .map((t) => `<option value="${escapeHtml(t.identifier)}">${escapeHtml(t.name)}${t.isScenario ? tr('scenarioSuffix') : ''}</option>`)
         .join('');
       const onSel = document.getElementById('tplModeOn');
       const offSel = document.getElementById('tplModeOff');
@@ -921,8 +1070,8 @@
         const t = findTemplate(ref) || findTemplate(fallbackName);
         if (t) sel.value = t.identifier;
       };
-      pick(onSel, mode.onTemplate, 'Urlaub');
-      pick(offSel, mode.offTemplate, 'Zuhause');
+      pick(onSel, mode.onTemplate, findTemplate('Urlaub') ? 'Urlaub' : 'Holiday');
+      pick(offSel, mode.offTemplate, findTemplate('Zuhause') ? 'Zuhause' : 'Home');
       document.getElementById('tplModeEnabled').checked = mode.enabled === true;
       document.getElementById('tplModeName').value = mode.name || '';
       templatesMode.style.display = '';
@@ -930,16 +1079,16 @@
 
     async function loadTemplates() {
       if (!wizardState.connection) {
-        templatesStatus.innerHTML = '<span class="text-danger">Erst in Schritt 1 die Verbindung testen.</span>';
+        templatesStatus.innerHTML = '<span class="text-danger">' + t('testFirst') + '</span>';
         return;
       }
       const btn = document.getElementById('templatesLoad');
       btn.disabled = true;
-      templatesStatus.textContent = 'Lese Vorlagen aus der FritzBox …';
+      templatesStatus.textContent = t('readingTemplates');
       try {
-        const response = await homebridge.request('/discover-templates', wizardState.connection);
+        const response = await homebridge.request('/discover-templates', { ...wizardState.connection, lang: LANG });
         if (!response || !response.ok) {
-          templatesStatus.innerHTML = `<span class="text-danger">${escapeHtml((response && response.error) || 'Fehler beim Lesen der Vorlagen.')}</span>`;
+          templatesStatus.innerHTML = `<span class="text-danger">${escapeHtml((response && response.error) || t('templatesError'))}</span>`;
           return;
         }
         fritzTemplates = response.templates || [];
@@ -1004,7 +1153,7 @@
       if (existing.exposeAll) block.exposeAll = true;
       block.modeSwitch = {
         enabled: modeEnabled,
-        name: document.getElementById('tplModeName').value.trim() || 'Urlaubsmodus',
+        name: document.getElementById('tplModeName').value.trim() || t('tplModeName'),
         onTemplate: nameOf(document.getElementById('tplModeOn')) || 'Urlaub',
         offTemplate: nameOf(document.getElementById('tplModeOff')) || 'Zuhause',
       };
@@ -1170,7 +1319,7 @@
         lines.push(`Username: <code>${escapeHtml(oldMaster.username || '—')}</code> → <code>${escapeHtml(newMaster.username || '—')}</code>`);
       }
       if (!!oldMaster.ssl !== !!newMaster.ssl) {
-        lines.push(`SSL: ${oldMaster.ssl ? 'an' : 'aus'} → ${newMaster.ssl ? 'an' : 'aus'}`);
+        lines.push(`SSL: ${oldMaster.ssl ? t('on') : t('off')} → ${newMaster.ssl ? t('on') : t('off')}`);
       }
       if ((oldMaster.port || 49000) !== (newMaster.port || 49000)) {
         lines.push(`Port: <code>${oldMaster.port || 49000}</code> → <code>${newMaster.port || 49000}</code>`);
@@ -1183,8 +1332,8 @@
       for (const k of allOptKeys) {
         const wasOn = !!oldOpts[k];
         const isOn = !!newOpts[k];
-        if (wasOn && !isOn) lines.push(`Router-Switch <code>${escapeHtml(k)}</code> entfernt`);
-        else if (!wasOn && isOn) lines.push(`Router-Switch <code>${escapeHtml(k)}</code> hinzugefügt`);
+        if (wasOn && !isOn) lines.push(t('dRouterRemoved', { k: escapeHtml(k) }));
+        else if (!wasOn && isOn) lines.push(t('dRouterAdded', { k: escapeHtml(k) }));
       }
 
       // -- Smarthome entries (devices + OBIS tiles) --
@@ -1201,7 +1350,7 @@
         const o = oldByKey[k];
         if (!o) {
           const chan = n.obisChannel ? ` <small>(${escapeHtml(n.obisChannel)})</small>` : '';
-          lines.push(`Neu: <code>${escapeHtml(n.ain)}</code>${chan} — <em>${escapeHtml(n.accType)}</em> "${escapeHtml(n.name || '')}"`);
+          lines.push(`${t('dNew')} <code>${escapeHtml(n.ain)}</code>${chan} — <em>${escapeHtml(n.accType)}</em> "${escapeHtml(n.name || '')}"`);
         } else {
           if ((o.accType || '') !== (n.accType || '')) {
             lines.push(`<code>${escapeHtml(n.ain)}</code>${n.obisChannel ? ` <small>(${escapeHtml(n.obisChannel)})</small>` : ''}: accType <em>${escapeHtml(o.accType || '—')}</em> → <em>${escapeHtml(n.accType || '—')}</em>`);
@@ -1215,14 +1364,14 @@
         if (newByKey[k]) continue;
         const o = oldByKey[k];
         const chan = o.obisChannel ? ` <small>(${escapeHtml(o.obisChannel)})</small>` : '';
-        lines.push(`Entfernt: <code>${escapeHtml(o.ain)}</code>${chan} — war <em>${escapeHtml(o.accType)}</em> "${escapeHtml(o.name || '')}"`);
+        lines.push(`${t('dRemoved')} <code>${escapeHtml(o.ain)}</code>${chan} — ${t('dWas')} <em>${escapeHtml(o.accType)}</em> "${escapeHtml(o.name || '')}"`);
       }
 
       // -- Presence (v1.3.0) --
       const oldPresence = (existing.presence || []).filter((p) => p && p.active).map((p) => `${p.name}|${p.address}|${p.accType || 'occupancy'}|${p.offDelay}`);
       const newPresence = (newConfig.presence || []).filter((p) => p && p.active).map((p) => `${p.name}|${p.address}|${p.accType || 'occupancy'}|${p.offDelay}`);
       if (oldPresence.sort().join(';') !== newPresence.sort().join(';')) {
-        lines.push(`Anwesenheit: ${oldPresence.length} → ${newPresence.length} aktive(r) Sensor(en)`);
+        lines.push(t('dPresence', { a: oldPresence.length, b: newPresence.length }));
       }
 
       // -- Templates (v1.4.1) --
@@ -1237,23 +1386,22 @@
       if (tplKey(existing.templates) !== tplKey(newConfig.templates)) {
         const describe = (t) =>
           t && t.enabled
-            ? `${(t.include || []).length} Taster${t.modeSwitch && t.modeSwitch.enabled ? ' + Modus-Schalter' : ''}`
-            : 'aus';
-        lines.push(`Vorlagen/Szenarien: ${describe(existing.templates)} → ${describe(newConfig.templates)}`);
+            ? `${tr('dTplButtons', { n: (t.include || []).length })}${t.modeSwitch && t.modeSwitch.enabled ? tr('dTplMode') : ''}`
+            : tr('off');
+        lines.push(t('dTpl', { a: describe(existing.templates), b: describe(newConfig.templates) }));
       }
 
       if (lines.length === 0) {
         return `
           <div class="alert alert-secondary">
-            <strong>Keine Änderungen</strong> gegenüber der aktuellen <code>config.json</code>.
-            Du kannst trotzdem speichern (no-op) oder den Wizard verlassen.
+            ${t('dNoChanges')}
           </div>
         `;
       }
 
       return `
         <div class="alert alert-warning">
-          <div style="font-weight: 600; margin-bottom: 0.5rem;">📝 Änderungen gegenüber der aktuellen Konfiguration (${lines.length}):</div>
+          <div style="font-weight: 600; margin-bottom: 0.5rem;">${t('dChanges', { n: lines.length })}</div>
           <ul style="margin: 0; padding-left: 1.25rem; font-size: 0.9rem;">
             ${lines.map((l) => `<li>${l}</li>`).join('')}
           </ul>
@@ -1262,11 +1410,15 @@
     }
 
     function templatesSummary(t) {
-      if (!t || !t.enabled) return '<strong>0</strong> Vorlagen/Szenarien als Schalter (optional)';
-      const parts = [`<strong>${(t.include || []).length}</strong> Vorlage(n)/Szenario(s) als Taster`];
+      if (!t || !t.enabled) return tr('sTplNone');
+      const parts = [tr('sTplButtons', { n: (t.include || []).length })];
       if (t.modeSwitch && t.modeSwitch.enabled) {
         parts.push(
-          `Modus-Schalter <em>${escapeHtml(t.modeSwitch.name)}</em> (Ein = ${escapeHtml(t.modeSwitch.onTemplate)}, Aus = ${escapeHtml(t.modeSwitch.offTemplate)})`
+          tr('sTplMode', {
+            name: escapeHtml(t.modeSwitch.name),
+            on: escapeHtml(t.modeSwitch.onTemplate),
+            off: escapeHtml(t.modeSwitch.offTemplate),
+          })
         );
       }
       return parts.join(', ');
@@ -1290,13 +1442,13 @@
 
       summary.innerHTML = `
         <div class="device-card">
-          <div style="font-weight: 600;">📦 Konfigurations-Zusammenfassung</div>
+          <div style="font-weight: 600;">${t('sTitle')}</div>
           <ul style="margin-top: 0.5rem; margin-bottom: 0;">
             <li><strong>FritzBox:</strong> ${escapeHtml(config.devices[0].host)} (User: ${escapeHtml(config.devices[0].username)})</li>
-            <li><strong>${nDevices}</strong> Smart-Home-Gerät(e) (Thermostate, Lampen, Sensoren, Schalter)</li>
-            <li><strong>${nEnergy}</strong> Energy-Tile(s) für FRITZ!Smart Energy 250 OBIS-Reader</li>
-            <li><strong>${nRouter}</strong> Router-Switch(es) als HomeKit-Tiles</li>
-            <li><strong>${(config.presence || []).filter((p) => p.active).length}</strong> Anwesenheitssensor(en) (WLAN, optional)</li>
+            <li>${t('sDevices', { n: nDevices })}</li>
+            <li>${t('sEnergy', { n: nEnergy })}</li>
+            <li>${t('sRouter', { n: nRouter })}</li>
+            <li>${t('sPresence', { n: (config.presence || []).filter((p) => p.active).length })}</li>
             <li>${templatesSummary(config.templates)}</li>
           </ul>
         </div>
@@ -1322,8 +1474,7 @@
         setUiSaveButton(false);
         saveResult.innerHTML = `
           <div class="alert alert-danger">
-            <strong>Nicht gespeichert:</strong> Die neue Konfiguration enthält keine Smart-Home-Geräte,
-            die bisherige ${before}. Bitte zurück zu Schritt 2 und die Geräteliste vollständig laden lassen.
+            ${t('notSaved', { n: before })}
           </div>
         `;
         return;
@@ -1333,17 +1484,14 @@
         setUiSaveButton(true);
         saveResult.innerHTML = `
           <div class="alert alert-success">
-            <strong>Bereit zum Speichern.</strong>
-            Klicke unten rechts auf <strong>Save</strong> bzw. <strong>Speichern</strong>.
-            Homebridge schließt dann dieses Fenster und bietet den Neustart der
-            FritzBox-Child-Bridge an.
+            ${t('readyToSave')}
           </div>
         `;
       } catch (err) {
         setUiSaveButton(false);
         saveResult.innerHTML = `
           <div class="alert alert-danger">
-            <strong>Konfiguration konnte nicht übergeben werden:</strong> ${escapeHtml(err.message || String(err))}
+            ${t('handoverFailed')} ${escapeHtml(err.message || String(err))}
           </div>
         `;
       }
@@ -1399,13 +1547,7 @@
       if (obisSelections.length === 0) {
         displaySelector.style.display = 'none';
         container.innerHTML =
-          '<div class="alert alert-secondary">' +
-          'Keine OBIS-Sub-AINs in der Geräte-Auswahl gefunden. ' +
-          'Falls du eine FRITZ!Smart Energy 250 hast und in Schritt 2 ' +
-          'die Sub-AINs (z.B. <code>XYZ-1</code> und <code>XYZ-2</code>) als ' +
-          '<em>Energy-Reader</em> markiert hast, erscheinen sie hier. ' +
-          'Sonst direkt weiter zu Schritt 4.' +
-          '</div>';
+          '<div class="alert alert-secondary">' + t('noObis') + '</div>';
         return;
       }
 
@@ -1436,8 +1578,8 @@
 
       // Default tile names per direction
       const defaultNames = {
-        '-1': { current_power: 'Aktueller Verbrauch', total_energy: 'Gesamt Verbrauch' },
-        '-2': { current_power: 'Aktuelle Einspeisung', total_energy: 'Gesamt Einspeisung' },
+        '-1': { current_power: t('tileCurrentConsumption'), total_energy: t('tileTotalConsumption') },
+        '-2': { current_power: t('tileCurrentFeedIn'), total_energy: t('tileTotalFeedIn') },
       };
 
       // Phase G: index existing OBIS tiles by AIN so we can preserve the
@@ -1501,11 +1643,7 @@
         if (!hasConsumption || !hasFeedIn) {
           warningHtml =
             '<div class="alert alert-warning" style="margin-top: 0.5rem;">' +
-            '<strong>Hinweis:</strong> Nur ' +
-            (hasConsumption ? 'die Bezugs-Richtung (-1)' : 'die Einspeisungs-Richtung (-2)') +
-            ' ist konfiguriert. Bei PV-Anlagen sind normalerweise beide Richtungen vorhanden. ' +
-            'Falls die andere Seite auch da sein soll: zurück zu Schritt 2, dort beide Sub-AINs ' +
-            'als <em>Energy-Reader</em> markieren.' +
+            t('obisOnlyOne', { dir: hasConsumption ? t('dirImport') : t('dirExport') }) +
             '</div>';
         }
 
@@ -1514,11 +1652,11 @@
           const tiles = wizardState.energyTiles[entry.ain] || [];
           return tiles.map((tile, idx) => {
             const unit = tile.obisChannel === 'current_power' ? 'W' : 'kWh';
-            const channelLabel = tile.obisChannel === 'current_power' ? 'momentan' : 'kumuliert';
+            const channelLabel = tile.obisChannel === 'current_power' ? t('chanCurrent') : t('chanTotal');
             return `
               <div class="form-row" style="display: flex; gap: 0.75rem; align-items: end;">
                 <div style="flex: 1;">
-                  <label style="font-size: 0.85rem;">Tile-Name (${channelLabel}, ${unit})</label>
+                  <label style="font-size: 0.85rem;">${t('tileName', { chan: channelLabel, unit })}</label>
                   <input type="text" class="form-control form-control-sm energy-tile-name"
                          data-ain="${entry.ain}" data-idx="${idx}"
                          value="${escapeHtml(tile.name)}">
@@ -1534,19 +1672,19 @@
         return `
           <div class="device-card" style="margin-bottom: 1.5rem;">
             <div style="font-weight: 600; margin-bottom: 0.5rem;">
-              OBIS-Reader: <code>${baseAin}</code>
+              ${t('obisReader')} <code>${baseAin}</code>
             </div>
             ${warningHtml}
             ${hasConsumption ? `
               <div style="margin-top: 0.75rem;">
-                <div style="font-weight: 500; color: #198754;">📥 Bezug (Sub-AIN ${group.ain1.ain})</div>
+                <div style="font-weight: 500; color: #198754;">${t('obisImport', { ain: group.ain1.ain })}</div>
                 <small class="text-muted">${escapeHtml(group.ain1.name)}</small>
                 ${buildTileRow(group.ain1, '-1')}
               </div>
             ` : ''}
             ${hasFeedIn ? `
               <div style="margin-top: 0.75rem;">
-                <div style="font-weight: 500; color: #6610f2;">📤 Einspeisung (Sub-AIN ${group.ain2.ain})</div>
+                <div style="font-weight: 500; color: #6610f2;">${t('obisExport', { ain: group.ain2.ain })}</div>
                 <small class="text-muted">${escapeHtml(group.ain2.name)}</small>
                 ${buildTileRow(group.ain2, '-2')}
               </div>
@@ -1557,9 +1695,8 @@
 
       container.innerHTML =
         '<div class="alert alert-success">' +
-        '<strong>✓ ' + Object.keys(byBase).length + ' OBIS-Reader erkannt</strong><br>' +
-        'Pro Sub-AIN werden 2 Tiles angelegt (aktuelle Leistung in W + kumulierte Energie in kWh). ' +
-        'Du kannst die Tile-Namen unten anpassen. Apple Home zeigt °C als Einheit, der Zahlenwert ist aber W bzw. kWh.' +
+        '<strong>' + t('obisFound', { n: Object.keys(byBase).length }) + '</strong><br>' +
+        t('obisInfo') +
         '</div>' +
         html;
 

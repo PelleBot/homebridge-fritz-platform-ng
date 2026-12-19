@@ -4,9 +4,11 @@
   <img src="branding/Icon.png" alt="Plugin Logo" width="160">
 </p>
 
-<p align="center"><sub>Ein Projekt der <a href="https://www.we-success.de">WE SUCCESS Consulting GmbH</a></sub></p>
+<p align="center"><sub>A project by <a href="https://www.we-success.de">WE SUCCESS Consulting GmbH</a></sub></p>
 
-> Homebridge 2.0 plugin für AVM FRITZ!DECT Geräte und FRITZ!Box Router-Switches. Fokus: produktiver Betrieb auf Homebridge 2.0 mit Node 22 / 24 / 26.
+<p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a></p>
+
+> Homebridge 2.0 plugin for AVM FRITZ!DECT devices and FRITZ!Box router switches. Focus: reliable everyday operation on Homebridge 2.0 with Node 22 / 24 / 26.
 
 [![verified-by-homebridge](https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=flat-square)](https://github.com/homebridge/homebridge/wiki/Verified-Plugins)
 [![npm version](https://img.shields.io/npm/v/@pellebot/homebridge-fritz-platform-hb2.svg?style=flat-square)](https://www.npmjs.com/package/@pellebot/homebridge-fritz-platform-hb2)
@@ -16,72 +18,74 @@
 
 ## Status
 
-Production: läuft produktiv beim Maintainer mit 12 DECT-Thermostaten, 1 DECT-Lampe, 2 Temperatursensoren, einem FRITZ!Smart Energy 250 OBIS-Reader an einem ISKRA-Stromzähler, sowie aktiven Router-Switches für Gast-WLAN und WPS — alles auf Homebridge 2.0.2 + Node 24 + FRITZ!OS 8.x.
+In production at the maintainer's home with 12 DECT thermostats, 1 DECT light bulb, 2 temperature sensors, a FRITZ!Smart Energy 250 OBIS reader on an ISKRA electricity meter, and active router switches for guest Wi-Fi and WPS — all on Homebridge 2.0.2 + Node 24 + FRITZ!OS 8.x.
 
-**Seit v1.1.0:** Setup-Wizard in Config UI X — beim ersten Plugin-Settings-Aufruf führt ein 5-Schritt-Assistent durch FritzBox-Verbindung, Geräte-Auswahl, Smart Energy 250, Router-Switches und Speichern. Auto-Discovery aller DECT-Geräte mit accType-Vorschlag pro Gerät.
+**Since v1.1.0:** setup wizard in the Homebridge UI. When you open the plugin settings for the first time, a five-step wizard guides you through the FRITZ!Box connection, device selection, Smart Energy 250, router switches and saving. All DECT devices are discovered automatically, with a suggested accessory type for each device.
 
-## Unterstützte Geräte
+## Supported devices
 
-| Gerätetyp | accType | Was wird in HomeKit angezeigt |
+| Device type | accType | What HomeKit shows |
 |---|---|---|
-| FRITZ!DECT 301 / Comet DECT (Heizkörper-Thermostat) | `thermostat` | Soll-/Ist-Temperatur, Batterie, Fenster-offen-Erkennung |
-| FRITZ!Smart Light 500 / FRITZ!DECT 500 (DECT-Lampe) | `lightbulb` | An/Aus, Helligkeit, Farbe |
-| FRITZ!Smart Control 440 (Temperatursensor) | `temperature` | Temperatur, Batterie |
-| FRITZ!DECT 200 / 210 (schaltbare Steckdose) | `switch` | An/Aus + optional Energiemessung |
-| FRITZ!Smart Energy 250 (OBIS-Reader, an ISKRA o.ä.) | `energy-temperature` oder `energy-light` | Aktuelle Leistung in W, kumulierte Energie in kWh — entweder als TemperatureSensor (°C-Tile, prominent im Raum) oder LightSensor (lx-Tile, passive Sensor-Anzeige, per Favorit ins Home-Tab holbar) |
-| FRITZ!Box Router (Master) | (via `options`) | Gast-WLAN-Switch, WPS-Switch, optional weitere Toggles |
-| Handy/Tablet im WLAN (optional, seit v1.3.0) | `presence[]` mit `occupancy` oder `motion` | Anwesenheit: Belegungs- oder Bewegungssensor je Gerät, optional „Anyone“ und „Guest“ |
-| FRITZ!Box-Vorlagen und -Szenarien (optional, seit v1.4.0) | `templates` | Taster je Vorlage/Szenario, optional Modus-Schalter (z. B. Urlaub/Zuhause) |
+| FRITZ!DECT 301 / Comet DECT (radiator thermostat) | `thermostat` | Target/current temperature, battery, open-window detection |
+| FRITZ!Smart Light 500 / FRITZ!DECT 500 (DECT light bulb) | `lightbulb` | On/off, brightness, colour |
+| FRITZ!Smart Control 440 (temperature sensor) | `temperature` | Temperature, battery |
+| FRITZ!DECT 200 / 210 (smart plug) | `switch` | On/off + optional energy metering |
+| FRITZ!Smart Energy 250 (OBIS reader, on ISKRA or similar meters) | `energy-temperature` or `energy-light` | Current power in W, cumulative energy in kWh — either as a TemperatureSensor (°C tile, prominent in the room view) or a LightSensor (lx tile, passive sensor display, can be added to the Home tab as a favourite) |
+| FRITZ!Box router (master) | (via `options`) | Guest Wi-Fi switch, WPS switch, optional further toggles |
+| Phone/tablet on Wi-Fi (optional, since v1.3.0) | `presence[]` with `occupancy` or `motion` | Presence: occupancy or motion sensor per device, optional "Anyone" and "Guest" |
+| FRITZ!Box templates and scenarios (optional, since v1.4.0) | `templates` | Push button per template/scenario, optional mode switch (e.g. Holiday/Home) |
 
-## Architektur
+## Architecture
 
-Das Plugin nutzt zwei AVM-Schnittstellen:
+The plugin uses two AVM interfaces:
 
-- **TR-064** initialisiert die FritzBox-Verbindung (für AHA-API-Authentifizierung und Router-Steuerung). Konfiguration über `devices[]` mit `master: true`.
-- **AHA-HTTP-API** liest und steuert DECT-Geräte. Konfiguration über `smarthome[]` mit jeweils einer AIN pro Gerät.
+- **TR-064** initialises the FRITZ!Box connection (for AHA API authentication and router control). Configured via `devices[]` with `master: true`.
+- **AHA HTTP API** reads and controls DECT devices. Configured via `smarthome[]` with one AIN per device.
 
-Das **Router-Accessory** (Master FritzBox) wird per default mit `hide: true` ausgeblendet. Wer Gast-WLAN und WPS als HomeKit-Tile haben will, konfiguriert das über das `options`-Objekt des Master-Devices (`wifi_guest: 'switch'`, `wps: 'switch'`).
+The **router accessory** (master FRITZ!Box) is hidden by default with `hide: true`. If you want guest Wi-Fi and WPS as HomeKit tiles, configure them in the `options` object of the master device (`wifi_guest: 'switch'`, `wps: 'switch'`).
 
-## Scope-Grenzen
+## Out of scope
 
-Aus dem ursprünglichen Code-Baum entfernt oder nicht migriert — wer eine dieser Funktionen braucht, ist hier nicht richtig:
+Removed from the original code base or not migrated — if you need one of these features, this plugin is not for you:
 
-- **Callmonitor** (Anrufüberwachung)
-- **Network-Watcher**
+- **Call monitor**
+- **Network watcher**
 - **Wake-on-LAN**
-- **Child Lock** (Internet-Sperren)
-- **Extras-Subsysteme** (DNS-Switch, Fallback-Internet, Phonebook, Telegram-Notifications) — die WiFi/WPS-Switches der Extras-Datei sind ausgenommen und voll funktional
-- **`fakegato-history`** (Eve-App History-Graphen — als No-Op gestubbt weil HAP-v2-inkompatibel)
+- **Child lock** (internet blocking)
+- **Extras subsystems** (DNS switch, fallback internet, phone book, Telegram notifications) — the Wi-Fi/WPS switches from the extras file are the exception and fully functional
+- **`fakegato-history`** (Eve app history graphs — stubbed as a no-op because it is incompatible with HAP v2)
 
-**Presence** (WLAN-Anwesenheit) war bis v1.2.0 ausgeschlossen und ist seit **v1.3.0 als optionale Funktion** zurück — standardmäßig aus, siehe [Anwesenheit per WLAN](#anwesenheit-per-wlan-optional-seit-v130). Telegram-Meldungen und die Ping-Prüfung des Original-Plugins gehören nicht dazu.
+**Presence** (Wi-Fi presence) was excluded up to v1.2.0 and is back **as an optional feature since v1.3.0** — off by default, see [Presence via Wi-Fi](#presence-via-wi-fi-optional-since-v130). Telegram messages and the ping check of the original plugin are not included.
 
-## Voraussetzungen
+## Requirements
 
-- **Homebridge** ≥ 1.8.5 oder ≥ 2.0.0
-- **Node.js** ≥ 22.12.0 oder ≥ 24.0.0
-- **FRITZ!Box** mit aktiviertem **TR-064-Zugriff** + dediziertem User mit "Smart Home"-Berechtigung (FRITZ!OS 7.x oder neuer)
-- Optional: **homebridge-config-ui-x** für die Web-UI-Konfiguration
+- **Homebridge** ≥ 1.8.5 or ≥ 2.0.0
+- **Node.js** ≥ 22.12.0 or ≥ 24.0.0
+- **FRITZ!Box** with **TR-064 access** enabled + a dedicated user with the "Smart Home" permission (FRITZ!OS 7.x or later)
+- Optional: **homebridge-config-ui-x** for configuration in the web UI
 
 ## Installation
+
+Install the plugin from the Homebridge UI (search for "FRITZ!Box Platform (HB2)") or on the command line:
 
 ```bash
 npm install -g @pellebot/homebridge-fritz-platform-hb2
 ```
 
-Vor der Veröffentlichung auf npm — direkt aus dem Git-Repo:
+Directly from the Git repository:
 
 ```bash
 git clone https://github.com/PelleBot/homebridge-fritz-platform-ng.git
 cd homebridge-fritz-platform-ng
 npm pack
-sudo npm install -g ./pellebot-homebridge-fritz-platform-hb2-1.0.0.tgz
+sudo npm install -g ./pellebot-homebridge-fritz-platform-hb2-*.tgz
 ```
 
-Anschließend Homebridge neu starten (z.B. via Config UI X "Restart"-Button oder `sudo hb-service restart`).
+Then restart Homebridge (e.g. with the "Restart" button in the Homebridge UI or `sudo hb-service restart`).
 
-## Konfiguration
+## Configuration
 
-Minimal-Config (`~/.homebridge/config.json`):
+Minimal config (`~/.homebridge/config.json`):
 
 ```json
 {
@@ -95,7 +99,7 @@ Minimal-Config (`~/.homebridge/config.json`):
           "name": "FritzBox",
           "host": "192.168.178.1",
           "username": "homebridge-user",
-          "password": "DEIN_TR064_PASSWORT",
+          "password": "YOUR_TR064_PASSWORD",
           "ssl": true,
           "tr064": true,
           "master": true,
@@ -109,7 +113,7 @@ Minimal-Config (`~/.homebridge/config.json`):
       "smarthome": [
         {
           "active": true,
-          "name": "Bad-Thermostat",
+          "name": "Bathroom thermostat",
           "ain": "099950870710",
           "accType": "thermostat",
           "temperature": true,
@@ -127,11 +131,11 @@ Minimal-Config (`~/.homebridge/config.json`):
 }
 ```
 
-Vollständige Optionen über das **Homebridge Config UI X** Plugin grafisch unterstützt.
+All options can also be set graphically in the **Homebridge UI** (Config UI X).
 
-### Router-Switches (Gast-WLAN + WPS)
+### Router switches (guest Wi-Fi + WPS)
 
-Im Master-Device-Block die `options` ergänzen:
+Add `options` to the master device block:
 
 ```json
 {
@@ -142,44 +146,44 @@ Im Master-Device-Block die `options` ergänzen:
 }
 ```
 
-Damit erscheinen zwei zusätzliche Tiles in HomeKit. Empfehlung: in der Home-App umbenennen ("Gast-WLAN", "WPS") für klarere Beschriftung als der vom Plugin generierte Default `<Master-Name> Wifi guest` / `<Master-Name> Wps`.
+Two additional tiles then appear in HomeKit. Tip: rename them in the Home app ("Guest Wi-Fi", "WPS") for clearer labels than the plugin's defaults `<master name> Wifi guest` / `<master name> Wps`.
 
-### FRITZ!Smart Energy 250 (OBIS-Reader)
+### FRITZ!Smart Energy 250 (OBIS reader)
 
-Die Smart Energy 250 ist ein HAN-FUN-Gateway, der einen externen Stromzähler (ISKRA o.ä.) per OBIS-Reader anbindet. AVM stellt zwei Sub-AINs bereit:
+The Smart Energy 250 is a HAN-FUN gateway that connects an external electricity meter (ISKRA or similar) via an OBIS reader. AVM provides two sub-AINs:
 
-- `<base-AIN>-1` → OBIS 1.8 (Verbrauch / Bezug)
-- `<base-AIN>-2` → OBIS 2.8 (Einspeisung)
+- `<base AIN>-1` → OBIS 1.8 (consumption / import)
+- `<base AIN>-2` → OBIS 2.8 (feed-in / export)
 
-Für ein typisches PV-Setup mit Bezug + Einspeisung legst du **vier `smarthome[]`-Einträge** an — je AIN ein aktueller Watt-Wert und ein kumulierter kWh-Wert:
+For a typical PV setup with import + export, create **four `smarthome[]` entries** — one current watt value and one cumulative kWh value per AIN:
 
 ```json
 {
   "smarthome": [
     {
       "active": true,
-      "name": "Aktueller Verbrauch",
+      "name": "Current consumption",
       "ain": "152820924403-1",
       "accType": "energy-temperature",
       "obisChannel": "current_power"
     },
     {
       "active": true,
-      "name": "Gesamt Verbrauch",
+      "name": "Total consumption",
       "ain": "152820924403-1",
       "accType": "energy-temperature",
       "obisChannel": "total_energy"
     },
     {
       "active": true,
-      "name": "Aktuelle Einspeisung",
+      "name": "Current feed-in",
       "ain": "152820924403-2",
       "accType": "energy-temperature",
       "obisChannel": "current_power"
     },
     {
       "active": true,
-      "name": "Gesamt Einspeisung",
+      "name": "Total feed-in",
       "ain": "152820924403-2",
       "accType": "energy-temperature",
       "obisChannel": "total_energy"
@@ -188,27 +192,27 @@ Für ein typisches PV-Setup mit Bezug + Einspeisung legst du **vier `smarthome[]
 }
 ```
 
-**Wieso TemperatureSensor (oder LightSensor)?** HomeKit hat keinen nativen Service für Leistung oder Energie. Es wird einer der beiden Sensor-Typen als Anzeige-Vehikel "missbraucht":
+**Why a TemperatureSensor (or LightSensor)?** HomeKit has no native service for power or energy, so one of the two sensor types is used as a display vehicle:
 
-- **`energy-temperature`** (Standard) — TemperatureSensor mit `°C`-Einheit. Apple Home zeigt's prominent als eigenes Tile im Raum-View.
-- **`energy-light`** — LightSensor mit `lx`-Einheit. Apple Home zeigt's als passiven Sensor (Status-Zeile oben). Per Long-Press → "Im Zuhause anzeigen" als Favorit-Tile aktivierbar. Die `lx`-Einheit ist semantisch genauso falsch wie `°C` — viele empfinden sie aber als weniger irreführend, weil seltener im Alltag verwendet.
+- **`energy-temperature`** (default) — TemperatureSensor with a `°C` unit. Apple Home shows it prominently as a separate tile in the room view.
+- **`energy-light`** — LightSensor with an `lx` unit. Apple Home shows it as a passive sensor (status bar at the top). Long-press → "Show in Home View" to add it as a favourite tile. The `lx` unit is just as wrong semantically as `°C` — but many users find it less misleading because it is rarely used in everyday life.
 
-Beide werden seit v1.1.1 unterstützt. Standard ist `energy-temperature`. Empfehlung: probier beide aus, behalte was dir besser gefällt. In der Home-App das Tile umbenennen ("Aktueller Verbrauch (W)", "Gesamt Einspeisung (kWh)") macht den Werte-Kontext eindeutig.
+Both are supported since v1.1.1; the default is `energy-temperature`. Tip: try both and keep the one you prefer. Renaming the tile in the Home app ("Current consumption (W)", "Total feed-in (kWh)") makes the values unambiguous.
 
-**Richtungs-Trennung:** AVM spiegelt den NET-Power-Wert auf beiden Sub-AINs (gleiche Zahl mit Vorzeichen). Das Plugin trennt das anhand des AIN-Suffixes — `-1` zeigt den Wert nur wenn `power > 0` (Bezug), `-2` zeigt `|power|` nur wenn `power < 0` (Einspeisung). Im Ruhe-/Inverse-Zustand zeigt die jeweils andere Kachel `0`.
+**Direction split:** AVM mirrors the net power value on both sub-AINs (same number with a sign). The plugin separates them by the AIN suffix — `-1` shows the value only when `power > 0` (import), `-2` shows `|power|` only when `power < 0` (export). In the idle/opposite state the other tile shows `0`.
 
-### Anwesenheit per WLAN (optional, seit v1.3.0)
+### Presence via Wi-Fi (optional, since v1.3.0)
 
-Zeigt in HomeKit, ob ein Gerät (typisch: iPhone) im Netz der FRITZ!Box ist — als **Belegungssensor** (`occupancy`, Standard) oder **Bewegungssensor** (`motion`). Damit lassen sich Automationen wie „Letzte Person geht → Heizung runter“ bauen, ohne Standortfreigabe in der Home-App.
+Shows in HomeKit whether a device (typically an iPhone) is on the FRITZ!Box network — as an **occupancy sensor** (`occupancy`, default) or a **motion sensor** (`motion`). This lets you build automations such as "last person leaves → turn the heating down" without location sharing in the Home app.
 
-Die Funktion ist **Opt-in**: Ohne `presence`-Einträge mit `active: true` passiert nichts. Einrichtung entweder im Setup-Wizard (Schritt 4, Abschnitt „Anwesenheit per WLAN“) oder in der `config.json`:
+The feature is **opt-in**: without `presence` entries with `active: true`, nothing happens. Set it up either in the setup wizard (step 4, section "Presence via Wi-Fi") or in `config.json`:
 
 ```json
 {
   "presence": [
     {
       "active": true,
-      "name": "iPhone Anna",
+      "name": "Anna's iPhone",
       "address": "AA:BB:CC:DD:EE:FF",
       "accType": "occupancy",
       "offDelay": 300
@@ -220,135 +224,135 @@ Die Funktion ist **Opt-in**: Ohne `presence`-Einträge mit `active: true` passie
 }
 ```
 
-| Feld | Bedeutung |
+| Field | Meaning |
 |---|---|
-| `address` | IPv4- oder MAC-Adresse wie in der FRITZ!Box unter *Heimnetz → Netzwerk* angezeigt (Groß-/Kleinschreibung egal) |
-| `accType` | `occupancy` (Belegung) oder `motion` (Bewegung) |
-| `onDelay` | Sekunden, die das Gerät verbunden sein muss, bevor der Sensor „erkannt“ meldet (Standard 0) |
-| `offDelay` | Sekunden, die das Gerät weg sein muss, bevor der Sensor „nicht erkannt“ meldet (**Standard 300**) |
-| `options.presence.anyone` | zusätzlicher Sensor „Anyone“: erkannt, solange mindestens ein Gerät erkannt ist |
-| `options.presence.guest` | zusätzlicher Sensor „Guest“: erkannt, solange ein Gerät im Gast-WLAN ist |
+| `address` | IPv4 or MAC address as shown in the FRITZ!Box under *Home Network → Network* (case does not matter) |
+| `accType` | `occupancy` or `motion` |
+| `onDelay` | Seconds the device must be connected before the sensor reports "detected" (default 0) |
+| `offDelay` | Seconds the device must be gone before the sensor reports "not detected" (**default 300**) |
+| `options.presence.anyone` | Additional "Anyone" sensor: detected as long as at least one device is detected |
+| `options.presence.guest` | Additional "Guest" sensor: detected as long as a device is on the guest Wi-Fi |
 
-**Wichtig für iPhone/iPad — private WLAN-Adresse:** iOS nutzt je WLAN eine eigene „private WLAN-Adresse“, die sich je nach Einstellung (*Rotierend*) regelmäßig ändert. Damit die Zuordnung hält:
+**Important for iPhone/iPad — private Wi-Fi address:** iOS uses a separate "private Wi-Fi address" for each network, which changes regularly depending on the setting (*Rotating*). To keep the mapping stable:
 
-1. Auf dem iPhone *Einstellungen → WLAN → (i) neben dem Heim-WLAN → Private WLAN-Adresse* auf **Fest** stellen (oder ausschalten). Die neue Adresse gilt erst nach dem nächsten Verbinden: WLAN einmal aus- und wieder einschalten.
-2. In der FRITZ!Box das Gerät öffnen (*Heimnetz → Netzwerk → Gerät → Heimnetz*) und die **MAC-Adresse von dort** übernehmen, **nicht** die am iPhone angezeigte. Beide können abweichen, im Test mit FRITZ!Repeatern im Mesh war das der Fall.
-3. **Besser:** dort **„IPv4-Adresse dauerhaft zuweisen“** aktivieren und diese IP als `address` eintragen. Das ist die robusteste Zuordnung.
+1. On the iPhone, set *Settings → Wi-Fi → (i) next to your home network → Private Wi-Fi Address* to **Fixed** (or turn it off). The new address only applies after the next connection: turn Wi-Fi off and on once.
+2. Open the device in the FRITZ!Box (*Home Network → Network → device → Home Network*) and copy the **MAC address shown there**, **not** the one shown on the iPhone. They can differ; in our tests with FRITZ!Repeaters in a mesh they did.
+3. **Better:** enable **"Always assign this network device the same IPv4 address"** there and use this IP as `address`. This is the most robust mapping.
 
-Bleibt ein Sensor dauerhaft auf „nicht erkannt“, obwohl das Gerät im WLAN ist: in der FRITZ!Box nachsehen, unter welcher MAC/IP es gerade geführt wird, und die Config anpassen.
+If a sensor stays "not detected" although the device is on the Wi-Fi, check in the FRITZ!Box which MAC/IP the device is currently listed under and adjust the config.
 
-**Warum die Abmeldeverzögerung:** Schlafende iPhones trennen sich zum Stromsparen immer wieder kurz vom WLAN. Ohne Verzögerung springt der Sensor ständig zwischen „zu Hause“ und „weg“. `offDelay` unter 60 s erzeugt deshalb eine Warnung im Log; 300 s (5 min) ist ein guter Startwert, bei Fehlalarmen auf 600–900 s erhöhen. Die Erkennung ist so schnell wie das Polling (`options.polling.timer`, Standard 15 s) plus Verzögerung.
+**Why the off delay:** Sleeping iPhones briefly disconnect from Wi-Fi again and again to save power. Without a delay the sensor keeps switching between "home" and "away". An `offDelay` below 60 s therefore logs a warning; 300 s (5 min) is a good starting value, increase it to 600–900 s if you get false alarms. Detection is as fast as the polling interval (`options.polling.timer`, default 15 s) plus the delay.
 
-**Grenzen:** Die FRITZ!Box meldet nur, ob das Gerät verbunden ist — nicht, ob es wirklich jemand bei sich trägt. Jeder Abfragezyklus fragt die Host-Liste der FRITZ!Box ab (zusätzliche Last bei vielen Geräten oder kurzem Polling-Intervall). Meldet das Log beim Abruf der Host-Liste einen Berechtigungsfehler, dem FRITZ!Box-Benutzer zusätzlich *FRITZ!Box-Einstellungen* geben (wie bei den Router-Switches). Beim Bewegungssensor zeigt die Eve-App keine Verlaufsgrafik (fakegato ist gestubbt).
+**Limits:** The FRITZ!Box only reports whether the device is connected — not whether someone is actually carrying it. Every polling cycle queries the FRITZ!Box host list (extra load with many devices or a short polling interval). If the log reports a permission error when reading the host list, also give the FRITZ!Box user the *FRITZ!Box Settings* permission (as for the router switches). For the motion sensor the Eve app shows no history graph (fakegato is stubbed).
 
-### Vorlagen und Szenarien (optional, seit v1.4.0)
+### Templates and scenarios (optional, since v1.4.0)
 
-Macht Vorlagen und Szenarien aus der FRITZ!Box (*Smart Home → Automatisierung*) als Schalter in HomeKit verfügbar. Damit lassen sie sich per Knopfdruck, Siri oder HomeKit-Automation auslösen, z. B. „Urlaub“ (alle Heizkörper-Gruppen auf 16 °C) und „Zuhause“ (normale Zeitpläne wieder herstellen).
+Makes the templates and scenarios of your FRITZ!Box (*Smart Home → Automation*) available as switches in HomeKit. You can then trigger them with a tap, Siri or a HomeKit automation, e.g. "Holiday" (all radiator groups to 16 °C) and "Home" (restore the normal schedules).
 
-Die Funktion ist **Opt-in**: Ohne `templates`-Block oder mit `"enabled": false` verhält sich das Plugin wie bisher.
+The feature is **opt-in**: without a `templates` block or with `"enabled": false` the plugin behaves as before.
 
-**Einrichtung im Setup-Wizard (seit v1.4.1):** Plugin-Einstellungen öffnen, bis **Schritt 4** gehen und den Abschnitt **„Vorlagen und Szenarien (optional)“** aufklappen. Der Wizard liest die Vorlagen aus der FRITZ!Box (nur lesend, er wendet nichts an); dort die gewünschten anhaken und optional den Modus-Schalter einrichten. Gespeichert wird in Schritt 5 über **Save**. Ein von Hand eingetragener `templates`-Block bleibt beim erneuten Durchlaufen des Wizards erhalten.
+**Setup in the wizard (since v1.4.1):** open the plugin settings, go to **step 4** and expand the section **"Templates and scenarios (optional)"**. The wizard reads the templates from the FRITZ!Box (read-only, it applies nothing); tick the ones you want and optionally set up the mode switch. Save in step 5 with **Save**. A `templates` block you entered by hand is kept when you run the wizard again.
 
-**Oder in der `config.json`** (Homebridge-Oberfläche → *JSON Config*), im Block mit `"platform": "FritzPlatform"`:
+**Or in `config.json`** (Homebridge UI → *JSON Config*), in the block with `"platform": "FritzPlatform"`:
 
 ```json
 {
   "templates": {
     "enabled": true,
-    "include": ["Urlaub", "Zuhause"],
+    "include": ["Holiday", "Home"],
     "exposeAll": false,
-    "names": [{ "template": "Urlaub", "name": "Heizung Urlaub" }],
+    "names": [{ "template": "Holiday", "name": "Heating holiday" }],
     "modeSwitch": {
       "enabled": true,
-      "name": "Urlaubsmodus",
-      "onTemplate": "Urlaub",
-      "offTemplate": "Zuhause"
+      "name": "Holiday mode",
+      "onTemplate": "Holiday",
+      "offTemplate": "Home"
     },
     "refreshMinutes": 60
   }
 }
 ```
 
-| Feld | Bedeutung |
+| Field | Meaning |
 |---|---|
-| `enabled` | schaltet die Funktion ein (Standard `false`) |
-| `include` | Vorlagen/Szenarien als **Taster**, je Eintrag Name oder Identifier (z. B. `tmp…`). Leer = keine |
-| `exposeAll` | alle Vorlagen und Szenarien als Taster (ohne die automatisch erzeugten Vorlagen der vordefinierten Szenarien) |
-| `names` | optional anderer Name in HomeKit je Vorlage |
-| `modeSwitch` | optionaler **Modus-Schalter** mit Zustand: Ein = `onTemplate`, Aus = `offTemplate` |
-| `refreshMinutes` | Vorlagenliste alle n Minuten neu lesen (Standard 60, mindestens 5; `0` = nur beim Start) |
+| `enabled` | Turns the feature on (default `false`) |
+| `include` | Templates/scenarios as **push buttons**, each entry a name or identifier (e.g. `tmp…`). Empty = none |
+| `exposeAll` | All templates and scenarios as push buttons (without the templates generated automatically for the predefined scenarios) |
+| `names` | Optional different HomeKit name per template |
+| `modeSwitch` | Optional **mode switch** with state: on = `onTemplate`, off = `offTemplate` |
+| `refreshMinutes` | Re-read the template list every n minutes (default 60, minimum 5; `0` = only at startup) |
 
-**Taster:** Einschalten wendet die Vorlage an (`applytemplate`), nach etwa einer Sekunde springt der Schalter von selbst auf Aus. Der Schalter hängt am Identifier der Vorlage: Wird die Vorlage in der FRITZ!Box umbenannt, bleiben Raum, Name und Automationen in HomeKit erhalten.
+**Push buttons:** Turning one on applies the template (`applytemplate`); after about one second the switch turns itself off again. The switch is tied to the template's identifier: if you rename the template in the FRITZ!Box, room, name and automations in HomeKit are kept.
 
-**Modus-Schalter:** Ein wendet `onTemplate` an, Aus wendet `offTemplate` an. Schlägt das fehl, bleibt der Schalter im vorherigen Zustand und HomeKit meldet einen Fehler. Beim Start von Homebridge wird nichts angewendet.
+**Mode switch:** On applies `onTemplate`, off applies `offTemplate`. If that fails, the switch stays in its previous state and HomeKit reports an error. Nothing is applied when Homebridge starts.
 
-**Warum der Modus-Schalter seinen Zustand nur lokal kennt:** Die FRITZ!Box meldet nicht, welche Vorlage zuletzt angewendet wurde. Das Plugin merkt sich deshalb selbst, ob der Schalter Ein oder Aus steht (Datei `homebridge-fritz-platform-hb2.templates.json` im `persist`-Ordner von Homebridge), und stellt den Zustand nach einem Neustart wieder her. Wird eine Vorlage in der FRITZ!Box, der FRITZ!App oder per Taster angewendet, weiß der Modus-Schalter davon nichts und kann dann falsch stehen. Ein erneutes Umschalten wendet die Vorlage wieder an.
+**Why the mode switch only knows its state locally:** The FRITZ!Box does not report which template was applied last. The plugin therefore remembers itself whether the switch is on or off (file `homebridge-fritz-platform-hb2.templates.json` in Homebridge's `persist` folder) and restores the state after a restart. If a template is applied in the FRITZ!Box, the FRITZ!App or with a push button, the mode switch does not know about it and may then show the wrong state. Toggling it again applies the template again.
 
-**Szenarien:** Laut AVM-Dokumentation ist ein Szenario eine Vorlage mit Untervorlagen (`applymask` `<sub_templates/>`). Das Plugin löst es mit `applytemplate` auf den Identifier des Szenarios aus; mit FRITZ!OS 8 (FRITZ!Box 6690 Cable) ist das geprüft. Lehnt eine FRITZ!Box das ab (HTTP 400 oder `inval`), wendet das Plugin die Untervorlagen des Szenarios nacheinander an und schreibt das als Warnung ins Log.
+**Scenarios:** According to the AVM documentation a scenario is a template with sub-templates (`applymask` `<sub_templates/>`). The plugin triggers it with `applytemplate` on the scenario's identifier; this is tested with FRITZ!OS 8 (FRITZ!Box 6690 Cable). If a FRITZ!Box rejects this (HTTP 400 or `inval`), the plugin applies the scenario's sub-templates one after another and logs a warning.
 
-**Voraussetzungen:** FRITZ!OS ab 7.39 (Szenarien und Untervorlagen in der Schnittstelle). Der FRITZ!Box-Benutzer braucht die Berechtigung **Smart Home**. Fehlt sie, meldet das Log „access denied (403) after a fresh login“.
+**Requirements:** FRITZ!OS 7.39 or later (scenarios and sub-templates in the interface). The FRITZ!Box user needs the **Smart Home** permission. Without it the log reports "access denied (403) after a fresh login".
 
-**Hinweis:** Eine Vorlage überschreibt auch Solltemperaturen, die an einzelnen Reglern von Hand gesetzt wurden.
+**Note:** A template also overwrites target temperatures set by hand on individual thermostats.
 
-**Fehlerfälle:** Einträge, die es in der FRITZ!Box nicht gibt, erzeugen eine Warnung im Log und werden übersprungen. Wird eine Vorlage in der FRITZ!Box gelöscht oder aus `include` entfernt, entfernt das Plugin den Schalter beim nächsten Abgleich. Ist die FRITZ!Box beim Abgleich nicht erreichbar, bleiben die Schalter bestehen.
+**Error cases:** Entries that do not exist in the FRITZ!Box log a warning and are skipped. If a template is deleted in the FRITZ!Box or removed from `include`, the plugin removes the switch at the next sync. If the FRITZ!Box cannot be reached during a sync, the switches are kept.
 
-## Migration vom Original-Plugin
+## Migrating from the original plugin
 
-Wenn du bisher das unmaintained Original `homebridge-fritz-platform@6.0.19` eingesetzt hast:
+If you have been using the unmaintained original `homebridge-fritz-platform@6.0.19`:
 
-> **Wichtig: Original-Plugin und dieses Plugin dürfen nie gleichzeitig installiert sein.** Sind beide installiert, startet Homebridge keines von beiden, und auf der Hauptbridge werden die gespeicherten Accessories entfernt (Räume, Namen und Automationen in HomeKit gehen verloren). Deshalb die Schritte 3 und 4 direkt nacheinander ausführen und **Homebridge dazwischen nicht neu starten**.
+> **Important: never install the original plugin and this plugin at the same time.** If both are installed, Homebridge starts neither of them, and the cached accessories on the main bridge are removed (rooms, names and automations in HomeKit are lost). So run steps 3 and 4 directly one after the other and **do not restart Homebridge in between**.
 
-1. **Backup** dein `~/.homebridge/` Verzeichnis: `cp -R ~/.homebridge ~/.homebridge.backup`
-2. **Update Homebridge auf 2.x**: `sudo npm install -g homebridge@latest`
-3. **Original-Plugin entfernen**: `sudo npm uninstall -g homebridge-fritz-platform`
-4. **Dieses Plugin installieren**: `sudo npm install -g @pellebot/homebridge-fritz-platform-hb2`
-5. **Config anpassen**: nicht-mehr-unterstützte Subsysteme aus der Config entfernen (`callmonitor`, `wol`, `childLock`, `network`, `extras`, `telegram` — werden eh ignoriert, aber sauberer wenn weg). Bestehende `presence`-Einträge werden seit v1.3.0 wieder ausgewertet; `offDelay` prüfen (Standard jetzt 300 s), `ping`/`threshold`/`blockTelegram` werden nicht unterstützt.
-6. **Homebridge neu starten**
+1. **Back up** your `~/.homebridge/` directory: `cp -R ~/.homebridge ~/.homebridge.backup`
+2. **Update Homebridge to 2.x**: `sudo npm install -g homebridge@latest`
+3. **Remove the original plugin**: `sudo npm uninstall -g homebridge-fritz-platform`
+4. **Install this plugin**: `sudo npm install -g @pellebot/homebridge-fritz-platform-hb2`
+5. **Adjust the config**: remove subsystems that are no longer supported (`callmonitor`, `wol`, `childLock`, `network`, `extras`, `telegram` — they are ignored anyway, but it is cleaner without them). Existing `presence` entries are evaluated again since v1.3.0; check `offDelay` (default now 300 s); `ping`/`threshold`/`blockTelegram` are not supported.
+6. **Restart Homebridge**
 
-Accessory-UUIDs basieren auf AIN + Name. Wer Device-Namen unverändert lässt, behält das HomeKit-Pairing bei und muss nichts in der Home-App neu zuordnen.
+Accessory UUIDs are based on AIN + name. If you keep the device names unchanged, the HomeKit pairing is kept and you do not need to reassign anything in the Home app.
 
 ## Troubleshooting
 
-Siehe [`DEBUG.md`](./DEBUG.md) für:
-- Plugin-Debug-Mode aktivieren
-- VS Code Debugger Setup
-- Häufige Fehlerbilder + Lösungen
-- Log-Pfade auf macOS / Linux
+See [`DEBUG.md`](./DEBUG.md) (German) for:
+- enabling the plugin debug mode
+- VS Code debugger setup
+- common problems + solutions
+- log paths on macOS / Linux
 
-## Issues melden
+## Reporting issues
 
-Bevor du ein Issue öffnest, bitte zusammenstellen:
+Before you open an issue, please collect:
 
-- Homebridge-Version (`homebridge --version`)
-- Node-Version (`node --version`)
-- Plugin-Version (`npm ls -g @pellebot/homebridge-fritz-platform-hb2`)
-- FritzBox-Modell + FRITZ!OS-Version
-- Relevante Log-Auszüge (idealerweise mit `"debug": true` in der Plugin-Config)
-- Config-Auszug (ohne Passwort!)
+- Homebridge version (`homebridge --version`)
+- Node version (`node --version`)
+- Plugin version (`npm ls -g @pellebot/homebridge-fritz-platform-hb2`)
+- FRITZ!Box model + FRITZ!OS version
+- Relevant log excerpts (ideally with `"debug": true` in the plugin config)
+- Config excerpt (without password!)
 
-Issue-Template im Repo führt durch alle Punkte.
+The issue template in the repository guides you through all points. Issues in English or German are welcome.
 
-## Maintenance-Modell
+## Maintenance model
 
-Dieser Plugin wird **LLM-unterstützt** gepflegt (siehe [`CONCEPT.md`](./CONCEPT.md)):
+This plugin is maintained **with LLM support** (see [`CONCEPT.md`](./CONCEPT.md)):
 
-- PelleBot ist menschlicher Maintainer, Repo-Owner, Final-Reviewer
-- Code-Patches, Doc-Updates und Issue-Antworten werden mit Hilfe eines LLM (Claude) entworfen
-- Jede Änderung wird vom menschlichen Maintainer geprüft, bevor sie committed wird
-- Es gibt **keine automatischen Bot-Antworten** auf Issues — Reaktionszeit kann daher etwas länger sein, dafür ist Qualität konsistent
+- PelleBot is the human maintainer, repository owner and final reviewer
+- Code patches, documentation updates and issue replies are drafted with the help of an LLM (Claude)
+- Every change is reviewed by the human maintainer before it is committed
+- There are **no automatic bot replies** to issues — response times may therefore be a little longer, but quality is consistent
 
-Pull Requests willkommen. Issues mit Label `discussion` für offene Architektur-Themen.
+Pull requests are welcome. Use the label `discussion` for open architecture topics.
 
 ## Lineage
 
-Dieses Plugin baut auf der Code-Basis des [`homebridge-fritz-platform`](https://github.com/SeydX/homebridge-fritz-platform) Projekts von Seyit Bayraktar (SeydX) auf. Ohne seine jahrelange Vorarbeit (2020-2022) wäre die HB-2.0-Migration nicht in dieser Zeit machbar gewesen.
+This plugin is based on the code of the [`homebridge-fritz-platform`](https://github.com/SeydX/homebridge-fritz-platform) project by Seyit Bayraktar (SeydX). Without his years of groundwork (2020–2022) the Homebridge 2.0 migration would not have been possible in this time.
 
-Lizenz: MIT — siehe [`LICENSE`](./LICENSE), Copyright-Halter sind dort beide aufgeführt.
+Licence: MIT — see [`LICENSE`](./LICENSE); both copyright holders are listed there.
 
-## Herausgeber
+## Publisher
 
-Ein Projekt der [WE SUCCESS Consulting GmbH](https://www.we-success.de), Stuttgart.
+A project by [WE SUCCESS Consulting GmbH](https://www.we-success.de), Stuttgart, Germany.
 
 ## Disclaimer
 
-Alle Produkt- und Firmennamen (FRITZ!Box®, AVM®, HomeKit™, etc.) sind Marken ihrer jeweiligen Eigentümer. Die Verwendung impliziert keine Affiliation oder Empfehlung. Dieses Plugin ist **kein offizielles AVM- oder Apple-Produkt**.
+All product and company names (FRITZ!Box®, AVM®, HomeKit™, etc.) are trademarks of their respective owners. Their use does not imply any affiliation or endorsement. This plugin is **not an official AVM or Apple product**.
