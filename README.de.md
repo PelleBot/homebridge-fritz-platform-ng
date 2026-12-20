@@ -14,13 +14,13 @@
 [![npm version](https://img.shields.io/npm/v/@pellebot/homebridge-fritz-platform-hb2.svg?style=flat-square)](https://www.npmjs.com/package/@pellebot/homebridge-fritz-platform-hb2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Homebridge](https://img.shields.io/badge/homebridge-2.0%20%7C%201.8%2B-purple?style=flat-square)](https://github.com/homebridge/homebridge)
-[![Node](https://img.shields.io/badge/node-22%20%7C%2024-green?style=flat-square)](https://nodejs.org/)
+[![Node](https://img.shields.io/badge/node-22%20%7C%2024%20%7C%2026-green?style=flat-square)](https://nodejs.org/)
 
 ## Status
 
 Production: läuft produktiv beim Maintainer mit 12 DECT-Thermostaten, 1 DECT-Lampe, 2 Temperatursensoren, einem FRITZ!Smart Energy 250 OBIS-Reader an einem ISKRA-Stromzähler, sowie aktiven Router-Switches für Gast-WLAN und WPS — alles auf Homebridge 2.0.2 + Node 24 + FRITZ!OS 8.x.
 
-**Seit v1.1.0:** Setup-Wizard in Config UI X — beim ersten Plugin-Settings-Aufruf führt ein 5-Schritt-Assistent durch FritzBox-Verbindung, Geräte-Auswahl, Smart Energy 250, Router-Switches und Speichern. Auto-Discovery aller DECT-Geräte mit accType-Vorschlag pro Gerät.
+**Seit v1.1.0:** Setup-Wizard in der Homebridge-Oberfläche — beim ersten Plugin-Settings-Aufruf führt ein 5-Schritt-Assistent durch FritzBox-Verbindung, Geräte-Auswahl, Smart Energy 250, Router-Switches und Speichern. Auto-Discovery aller DECT-Geräte mit accType-Vorschlag pro Gerät.
 
 ## Unterstützte Geräte
 
@@ -60,26 +60,28 @@ Aus dem ursprünglichen Code-Baum entfernt oder nicht migriert — wer eine dies
 ## Voraussetzungen
 
 - **Homebridge** ≥ 1.8.5 oder ≥ 2.0.0
-- **Node.js** ≥ 22.12.0 oder ≥ 24.0.0
+- **Node.js** 22 (ab 22.12.0), 24 oder 26
 - **FRITZ!Box** mit aktiviertem **TR-064-Zugriff** + dediziertem User mit "Smart Home"-Berechtigung (FRITZ!OS 7.x oder neuer)
 - Optional: **homebridge-config-ui-x** für die Web-UI-Konfiguration
 
 ## Installation
 
+Plugin über die Homebridge-Oberfläche installieren (Suche nach „FRITZ!Box Platform (HB2)“) oder auf der Kommandozeile:
+
 ```bash
 npm install -g @pellebot/homebridge-fritz-platform-hb2
 ```
 
-Vor der Veröffentlichung auf npm — direkt aus dem Git-Repo:
+Direkt aus dem Git-Repo:
 
 ```bash
 git clone https://github.com/PelleBot/homebridge-fritz-platform-ng.git
 cd homebridge-fritz-platform-ng
 npm pack
-sudo npm install -g ./pellebot-homebridge-fritz-platform-hb2-1.0.0.tgz
+sudo npm install -g ./pellebot-homebridge-fritz-platform-hb2-*.tgz
 ```
 
-Anschließend Homebridge neu starten (z.B. via Config UI X "Restart"-Button oder `sudo hb-service restart`).
+Anschließend Homebridge neu starten (z. B. mit dem Knopf „Neu starten“ in der Homebridge-Oberfläche oder `sudo hb-service restart`).
 
 ## Konfiguration
 
@@ -129,7 +131,7 @@ Minimal-Config (`~/.homebridge/config.json`):
 }
 ```
 
-Vollständige Optionen über das **Homebridge Config UI X** Plugin grafisch unterstützt.
+Alle Optionen lassen sich auch grafisch in der **Homebridge-Oberfläche** (Config UI X) einstellen.
 
 ### Router-Switches (Gast-WLAN + WPS)
 

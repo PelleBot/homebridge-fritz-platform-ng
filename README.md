@@ -14,7 +14,7 @@
 [![npm version](https://img.shields.io/npm/v/@pellebot/homebridge-fritz-platform-hb2.svg?style=flat-square)](https://www.npmjs.com/package/@pellebot/homebridge-fritz-platform-hb2)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 [![Homebridge](https://img.shields.io/badge/homebridge-2.0%20%7C%201.8%2B-purple?style=flat-square)](https://github.com/homebridge/homebridge)
-[![Node](https://img.shields.io/badge/node-22%20%7C%2024-green?style=flat-square)](https://nodejs.org/)
+[![Node](https://img.shields.io/badge/node-22%20%7C%2024%20%7C%2026-green?style=flat-square)](https://nodejs.org/)
 
 ## Status
 
@@ -60,7 +60,7 @@ Removed from the original code base or not migrated — if you need one of these
 ## Requirements
 
 - **Homebridge** ≥ 1.8.5 or ≥ 2.0.0
-- **Node.js** ≥ 22.12.0 or ≥ 24.0.0
+- **Node.js** 22 (from 22.12.0), 24 or 26
 - **FRITZ!Box** with **TR-064 access** enabled + a dedicated user with the "Smart Home" permission (FRITZ!OS 7.x or later)
 - Optional: **homebridge-config-ui-x** for configuration in the web UI
 
